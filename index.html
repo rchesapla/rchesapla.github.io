@@ -3,186 +3,239 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#090e17" />
-  <title>RollerCoin Kazanç & Lig Hesaplayıcı</title>
+  <meta name="theme-color" content="#0b0f14" />
+  <title>RollerCoin Studio — Kazanç & Geçmiş Takip</title>
   <style>
     :root {
-      --bg: #090e17;
-      --bg-elevated: #0e1523;
-      --surface: rgba(17, 25, 42, 0.92);
-      --surface-solid: #11192a;
-      --surface-soft: #172238;
-      --border: rgba(148, 163, 184, 0.16);
-      --border-hover: rgba(56, 189, 248, 0.42);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #6366f1;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, 0.14);
-      --purple: #a855f7;
-      --purple-soft: rgba(168, 85, 247, 0.16);
+      --bg: #0b0f14;
+      --sidebar-bg: #10151d;
+      --panel: #141b24;
+      --panel-2: #19222e;
+      --panel-hover: #1e2938;
+      --border: #243041;
+      --border-strong: #32435b;
+      --text: #f1f5f9;
+      --text-soft: #cbd5e1;
+      --muted: #8394ab;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --cyan: #06b6d4;
+      --cyan-soft: rgba(6, 182, 212, 0.14);
+      --violet: #8b5cf6;
+      --violet-soft: rgba(139, 92, 246, 0.14);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.14);
       --danger: #ef4444;
       --danger-soft: rgba(239, 68, 68, 0.14);
-      --radius: 16px;
+      --radius: 14px;
       --radius-sm: 10px;
-      --shadow-card: 0 18px 40px -22px rgba(0, 0, 0, 0.72);
+      --sidebar-w: 256px;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     html, body {
       margin: 0;
       padding: 0;
       min-height: 100vh;
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.12), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(168, 85, 247, 0.11), transparent 38%),
-        linear-gradient(180deg, #090e17 0%, #0b111d 100%);
+      background: var(--bg);
       color: var(--text);
-      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.48;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      line-height: 1.45;
       -webkit-font-smoothing: antialiased;
-      overflow-x: hidden;
     }
 
-    .page-shell {
-      width: 100%;
-      max-width: 1260px;
-      margin: 0 auto;
-      padding: 20px 20px 64px;
+    /* ANA YERLEŞİM */
+    .app-layout {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100vh;
     }
 
-    /* ÜST BAŞLIK */
-    .page-header {
-      position: relative;
+    /* SOL KENAR ÇUBUĞU */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 20px 16px;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 18px 20px;
-      margin-bottom: 20px;
-      border-radius: var(--radius);
-      background: linear-gradient(135deg, rgba(17, 25, 42, 0.95) 0%, rgba(13, 20, 34, 0.96) 55%, rgba(24, 32, 54, 0.94) 100%);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow-card);
-      backdrop-filter: blur(12px);
-      overflow: hidden;
-    }
-
-    .page-header::before {
-      content: "";
-      position: absolute;
+      flex-direction: column;
+      gap: 20px;
+      position: sticky;
       top: 0;
-      left: 0;
-      right: 0;
-      height: 2.5px;
-      background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--purple));
+      height: 100vh;
+      overflow-y: auto;
     }
 
-    .brand-group {
+    .brand {
       display: flex;
       align-items: center;
-      gap: 13px;
-      min-width: 0;
-      flex: 1 1 auto;
+      gap: 12px;
+      padding: 4px 6px;
     }
 
-    .brand-logo-box {
-      width: 48px;
-      height: 48px;
-      border-radius: 13px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(168, 85, 247, 0.22));
-      border: 1px solid rgba(56, 189, 248, 0.35);
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, var(--primary), var(--cyan));
       display: flex;
       align-items: center;
       justify-content: center;
+      color: #04130e;
+      font-weight: 900;
+      font-size: 1.1rem;
       flex-shrink: 0;
-      box-shadow: 0 8px 24px -6px rgba(56, 189, 248, 0.35);
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      box-shadow: 0 8px 20px -8px rgba(16, 185, 129, 0.7);
     }
 
-    .brand-group:hover .brand-logo-box {
-      transform: translateY(-1px) scale(1.03);
-      border-color: var(--accent);
-    }
-
-    .brand-svg {
-      width: 28px;
-      height: 28px;
-    }
-
-    .brand-svg .bolt-path {
-      animation: boltPulse 2.8s ease-in-out infinite;
-      transform-origin: center;
-    }
-
-    @keyframes boltPulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.8; transform: scale(1.06); }
-    }
-
-    .brand-meta {
-      min-width: 0;
-    }
-
-    .title-row {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      flex-wrap: wrap;
-    }
-
-    .page-header h1 {
+    .brand-text h1 {
       margin: 0;
-      font-size: 1.22rem;
+      font-size: 1rem;
       font-weight: 800;
-      letter-spacing: -0.3px;
-      color: var(--text);
+      letter-spacing: -0.2px;
     }
 
-    .live-pill {
+    .brand-text span {
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .nav-group-label {
       font-size: 0.68rem;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: #4ade80;
-      background: rgba(34, 197, 94, 0.14);
-      border: 1px solid rgba(34, 197, 94, 0.32);
-      padding: 2px 8px;
-      border-radius: 999px;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+      padding: 0 10px;
+      margin-bottom: 6px;
     }
 
-    .status-line {
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .nav-item {
+      width: 100%;
       display: flex;
       align-items: center;
-      gap: 7px;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      color: var(--text-soft);
+      border: 1px solid transparent;
+      font-size: 0.87rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background: var(--panel);
+      color: var(--text);
+    }
+
+    .nav-item.active {
+      background: var(--primary-soft);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.3);
+    }
+
+    .nav-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--panel-2);
+      color: var(--text-soft);
+    }
+
+    .nav-item.active .nav-badge {
+      background: rgba(16, 185, 129, 0.25);
+      color: #6ee7b7;
+    }
+
+    .sidebar-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px;
       font-size: 0.8rem;
+    }
+
+    .clock-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .clock-time {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .clock-date {
+      font-size: 0.72rem;
       color: var(--muted);
-      margin-top: 4px;
+      margin-top: 2px;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    /* ANA İÇERİK ALANI */
+    .main-area {
+      display: flex;
+      flex-direction: column;
       min-width: 0;
     }
 
-    .status-dot {
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 15, 20, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      background: var(--panel);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      max-width: 100%;
+    }
+
+    .dot-live {
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: var(--green);
-      box-shadow: 0 0 8px var(--green);
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
       flex-shrink: 0;
-      animation: dotBlink 2s infinite;
-    }
-
-    @keyframes dotBlink {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.45; transform: scale(0.8); }
     }
 
     #statusText {
@@ -191,122 +244,167 @@
       white-space: nowrap;
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* SAAT KUTUSU */
-    .clock-widget {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px 13px;
-      border-radius: 12px;
-      background: rgba(9, 14, 23, 0.78);
-      border: 1px solid var(--border);
-      font-variant-numeric: tabular-nums;
-      user-select: none;
-    }
-
-    .clock-ring {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(56, 189, 248, 0.45);
-      background: rgba(56, 189, 248, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .clock-hand {
-      width: 1.5px;
-      height: 9px;
-      background: var(--accent);
-      border-radius: 2px;
-      position: absolute;
-      bottom: 50%;
-      left: 50%;
-      transform-origin: 50% 100%;
-      transform: translateX(-50%) rotate(0deg);
-      transition: transform 0.2s cubic-bezier(0.4, 2.2, 0.2, 1);
-    }
-
-    .clock-center {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: #f8fafc;
-      z-index: 2;
-    }
-
-    .clock-readout {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-
-    .clock-time {
-      font-size: 0.9rem;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: 0.3px;
-    }
-
-    .clock-sec-pulse {
-      display: inline-block;
-      color: var(--accent);
-      animation: secTick 1s ease-out infinite;
-    }
-
-    @keyframes secTick {
-      0% { transform: scale(1.1); opacity: 1; }
-      100% { transform: scale(1); opacity: 0.85; }
-    }
-
-    .clock-date {
-      font-size: 0.7rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
-
-    .header-actions {
+    .topbar-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    /* KARTLAR */
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 20px 22px;
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-card);
-      backdrop-filter: blur(10px);
+    .content-wrap {
+      padding: 22px 24px 48px;
+      max-width: 1320px;
+      width: 100%;
+      margin: 0 auto;
     }
 
-    .card-top {
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+    }
+
+    /* BUTONLAR */
+    button, input, select {
+      font-family: inherit;
+      font-size: 0.88rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.15s ease;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #031a11;
+    }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); color: #fff; }
+
+    .btn-cyan {
+      background: var(--cyan-soft);
+      color: #22d3ee;
+      border-color: rgba(6, 182, 212, 0.35);
+    }
+    .btn-cyan:hover:not(:disabled) { background: rgba(6, 182, 212, 0.24); }
+
+    .btn-violet {
+      background: var(--violet-soft);
+      color: #c4b5fd;
+      border-color: rgba(139, 92, 246, 0.35);
+    }
+    .btn-violet:hover:not(:disabled) { background: rgba(139, 92, 246, 0.24); }
+
+    .btn-ghost {
+      background: var(--panel);
+      color: var(--text-soft);
+      border-color: var(--border);
+    }
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--panel-2);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.35);
+    }
+    .btn-danger:hover:not(:disabled) { background: var(--danger); color: #fff; }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #1c1203;
+    }
+
+    .btn-sm {
+      min-height: 32px;
+      padding: 5px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    /* KPI KARTLARI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+    }
+
+    .kpi-value {
+      font-size: 1.24rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kpi-sub {
+      font-size: 0.77rem;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* PANELLER & FORMLAR */
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .panel-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
       margin-bottom: 16px;
-      padding-bottom: 13px;
+      padding-bottom: 12px;
       border-bottom: 1px solid var(--border);
     }
 
-    .card-top h2 {
+    .panel-header h2 {
       margin: 0;
-      font-size: 1.04rem;
+      font-size: 1rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -314,21 +412,20 @@
       flex-wrap: wrap;
     }
 
-    .league-tag {
-      font-size: 0.75rem;
+    .tag-pill {
+      font-size: 0.73rem;
       font-weight: 700;
-      color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(56, 189, 248, 0.3);
       padding: 3px 10px;
       border-radius: 999px;
+      background: var(--cyan-soft);
+      color: #22d3ee;
+      border: 1px solid rgba(6, 182, 212, 0.3);
     }
 
-    /* AYARLAR IZGARASI */
     .controls-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 15px;
+      gap: 14px;
       align-items: start;
     }
 
@@ -339,52 +436,25 @@
     }
 
     label {
-      font-size: 0.79rem;
+      font-size: 0.77rem;
       font-weight: 600;
       color: var(--muted);
     }
 
-    input, select, button {
-      font-family: inherit;
-      font-size: 0.9rem;
-      border-radius: var(--radius-sm);
-      transition: border-color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, transform 0.1s ease, opacity 0.16s ease;
-    }
-
     input, select {
       width: 100%;
-      min-height: 40px;
-      padding: 9px 12px;
-      background: rgba(9, 14, 23, 0.85);
+      min-height: 39px;
+      padding: 8px 11px;
+      background: var(--bg);
       color: var(--text);
       border: 1px solid var(--border);
-    }
-
-    input:hover, select:hover {
-      border-color: var(--border-hover);
+      transition: 0.15s ease;
     }
 
     input:focus, select:focus {
       outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
-    }
-
-    select {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      padding-right: 32px;
-      cursor: pointer;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 10px center;
-      background-size: 14px;
-    }
-
-    select option, select optgroup {
-      background: #11192a;
-      color: var(--text);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
     }
 
     .combo-input {
@@ -392,86 +462,44 @@
       gap: 6px;
     }
 
-    .combo-input input {
-      flex: 1.6;
-      min-width: 0;
-    }
+    .combo-input input { flex: 1.5; min-width: 0; }
+    .combo-input select { flex: 1; min-width: 84px; }
 
-    .combo-input select {
-      flex: 1;
-      min-width: 88px;
-    }
-
-    .hint-text {
-      font-size: 0.74rem;
+    .hint {
+      font-size: 0.73rem;
       color: var(--muted);
     }
 
-    .btn-ghost-sm {
-      width: 100%;
-      min-height: 36px;
-      padding: 7px 10px;
-      font-size: 0.79rem;
-      font-weight: 700;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      cursor: pointer;
-    }
-
-    .btn-ghost-sm:hover {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: rgba(56, 189, 248, 0.5);
-    }
-
-    .sync-row {
-      margin-top: 4px;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background: rgba(9, 14, 23, 0.78);
-      border: 1px solid var(--border);
+    .sync-box {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      padding: 9px 11px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-top: 2px;
     }
 
-    .sync-row strong {
-      display: block;
-      font-size: 0.79rem;
-      color: var(--text);
-    }
-
-    .sync-row span {
-      font-size: 0.72rem;
-      color: var(--muted);
-    }
+    .sync-box strong { display: block; font-size: 0.77rem; }
+    .sync-box span { font-size: 0.71rem; color: var(--muted); }
 
     .switch {
       position: relative;
-      display: inline-block;
-      width: 42px;
-      height: 24px;
+      width: 40px;
+      height: 22px;
       flex-shrink: 0;
     }
-
-    .switch input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-      min-height: 0;
-    }
-
+    .switch input { opacity: 0; width: 0; height: 0; min-height: 0; }
     .slider {
       position: absolute;
       inset: 0;
-      background: #1e293b;
-      border: 1px solid #334155;
+      background: #243041;
       border-radius: 999px;
       cursor: pointer;
       transition: 0.2s;
     }
-
     .slider:before {
       content: "";
       position: absolute;
@@ -483,338 +511,63 @@
       background: #94a3b8;
       transition: 0.2s;
     }
+    input:checked + .slider { background: var(--primary); }
+    input:checked + .slider:before { transform: translateX(18px); background: #fff; }
 
-    input:checked + .slider {
-      background: var(--purple);
-      border-color: var(--purple);
-    }
-
-    input:checked + .slider:before {
-      transform: translateX(18px);
-      background: #fff;
-    }
-
-    /* BUTONLAR */
-    button {
-      border: none;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .btn {
-      min-height: 38px;
-      padding: 8px 14px;
-      font-size: 0.84rem;
-      border-radius: var(--radius-sm);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      white-space: nowrap;
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      color: #052210;
-      box-shadow: 0 6px 18px -6px rgba(34, 197, 94, 0.55);
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.06);
-    }
-
-    .btn-accent {
-      background: linear-gradient(135deg, #38bdf8, #0284c7);
-      color: #061322;
-    }
-
-    .btn-purple {
-      background: var(--purple-soft);
-      color: #f3e8ff;
-      border: 1px solid rgba(168, 85, 247, 0.38);
-    }
-
-    .btn-purple:hover:not(:disabled) {
-      background: rgba(168, 85, 247, 0.26);
-    }
-
-    .btn-outline {
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-outline:hover:not(:disabled) {
-      border-color: var(--border-hover);
-      background: #1f2e4a;
-    }
-
-    .btn-outline:disabled {
-      opacity: 0.55;
-      cursor: not-allowed;
-    }
-
-    .btn-edit {
-      min-height: 34px;
-      padding: 6px 11px;
-      font-size: 0.79rem;
-      border-radius: 8px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-    }
-
-    .btn-edit:hover {
-      background: var(--accent);
-      color: #08121e;
-    }
-
-    .btn-del {
-      min-height: 34px;
-      padding: 6px 11px;
-      font-size: 0.79rem;
-      border-radius: 8px;
-      background: var(--danger-soft);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.3);
-    }
-
-    .btn-del:hover {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-danger-solid {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-amber-solid {
-      background: var(--amber);
-      color: #1c1203;
-    }
-
-    /* ÖZET ŞERİDİ */
-    .summary-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .summary-item {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 16px 18px;
-      box-shadow: var(--shadow-card);
-      transition: transform 0.18s ease, border-color 0.18s ease;
-    }
-
-    .summary-item:hover {
-      transform: translateY(-2px);
-      border-color: var(--border-hover);
-    }
-
-    .summary-item .s-label {
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .summary-item .s-val {
-      font-size: 1.18rem;
-      font-weight: 800;
-      font-variant-numeric: tabular-nums;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .summary-item .s-sub {
-      font-size: 0.77rem;
-      color: var(--green);
-      font-weight: 600;
-      margin-top: 4px;
-    }
-
-    /* KRİPTO AVATAR */
-    .coin-avatar-wrap {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .coin-logo, .kpi-coin-logo {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      object-fit: cover;
-      background: #0d1320;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-    }
-
-    .coin-fallback-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.66rem;
-      font-weight: 800;
-      color: #fff;
-      background: linear-gradient(135deg, #38bdf8, #6366f1);
-      text-transform: uppercase;
-    }
-
-    .coin-fallback-icon.rlt { background: linear-gradient(135deg, #06b6d4, #2563eb); }
-    .coin-fallback-icon.rst { background: linear-gradient(135deg, #f59e0b, #ea580c); }
-    .coin-fallback-icon.hmt { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
-
-    /* TABLO & ARAÇ ÇUBUĞU */
-    .table-toolbar {
+    /* TABLO */
+    .toolbar {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .search-input {
-      width: 175px;
-      min-height: 38px;
-      padding: 7px 11px;
-      font-size: 0.83rem;
-      background: rgba(9, 14, 23, 0.85);
-    }
+    .toolbar input[type="search"] { width: 185px; min-height: 36px; }
+    .toolbar select { width: auto; min-width: 195px; min-height: 36px; }
 
-    .sort-select {
-      width: auto;
-      min-width: 205px;
-      min-height: 38px;
-      padding: 7px 30px 7px 11px;
-      font-size: 0.83rem;
-      font-weight: 600;
-    }
-
-    .portfolio-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 11px 14px;
-      margin-bottom: 14px;
-      border-radius: 12px;
-      background: rgba(56, 189, 248, 0.07);
-      border: 1px solid rgba(56, 189, 248, 0.2);
-      font-size: 0.82rem;
-    }
-
-    .portfolio-banner strong {
-      color: var(--accent);
-    }
-
-    .portfolio-totals {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      flex-wrap: wrap;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .portfolio-totals span {
-      color: var(--muted);
-    }
-
-    .portfolio-totals b {
-      color: #4ade80;
-    }
-
-    .table-box {
+    .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
       border-radius: 12px;
-      background: rgba(9, 14, 23, 0.78);
+      background: var(--bg);
     }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-variant-numeric: tabular-nums;
     }
 
     thead th {
-      background: rgba(19, 28, 46, 0.96);
+      background: var(--panel-2);
       color: var(--muted);
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
-      padding: 12px 14px;
+      padding: 11px 14px;
       text-align: left;
       border-bottom: 1px solid var(--border);
       white-space: nowrap;
     }
 
-    thead th.sortable-th {
-      cursor: pointer;
-      user-select: none;
-    }
+    thead th.sortable { cursor: pointer; user-select: none; }
+    thead th.sortable:hover { color: var(--primary); }
 
-    thead th.sortable-th:hover {
-      color: var(--accent);
-    }
-
-    thead th:nth-child(2), tbody td:nth-child(2),
-    thead th:nth-child(3), tbody td:nth-child(3),
-    thead th:nth-child(4), tbody td:nth-child(4),
-    thead th:nth-child(5), tbody td:nth-child(5),
-    thead th:nth-child(6), tbody td:nth-child(6),
-    thead th:nth-child(7), tbody td:nth-child(7) {
-      text-align: right;
-    }
-
-    thead th:last-child, tbody td:last-child {
-      text-align: center;
-    }
+    thead th:nth-child(n+2):nth-child(-n+7),
+    tbody td:nth-child(n+2):nth-child(-n+7) { text-align: right; }
+    thead th:last-child, tbody td:last-child { text-align: center; }
 
     tbody td {
-      padding: 12px 14px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      padding: 11px 14px;
+      border-bottom: 1px solid rgba(36, 48, 65, 0.7);
       vertical-align: middle;
     }
 
-    tbody tr:last-child td {
-      border-bottom: none;
-    }
-
-    tbody tr:hover {
-      background: rgba(56, 189, 248, 0.05);
-    }
-
-    tbody tr.best-row {
-      background: rgba(34, 197, 94, 0.08);
-    }
-
-    .empty-state {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+    tbody tr.best-row { background: rgba(16, 185, 129, 0.08); }
 
     .coin-cell {
       display: flex;
@@ -822,76 +575,131 @@
       gap: 8px;
     }
 
-    .coin-meta-group {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-
-    .rank-num {
+    .coin-avatar {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-width: 24px;
-      height: 22px;
-      padding: 0 6px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: rgba(148, 163, 184, 0.14);
-      color: var(--muted);
+      flex-shrink: 0;
+      overflow: hidden;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
     }
 
-    .rank-num.top1 {
-      background: var(--green-soft);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
+    .coin-avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    .coin-symbol {
-      font-weight: 700;
-      font-size: 0.94rem;
+    .coin-fallback {
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: #fff;
+      width: 100%;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #06b6d4, #3b82f6);
     }
+    .coin-fallback.rlt { background: linear-gradient(135deg, #06b6d4, #2563eb); }
+    .coin-fallback.rst { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .coin-fallback.hmt { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
 
-    .best-tag {
-      font-size: 0.67rem;
+    .rank-badge {
+      font-size: 0.7rem;
       font-weight: 700;
       padding: 2px 6px;
-      border-radius: 5px;
-      background: var(--green-soft);
-      color: #4ade80;
-      border: 1px solid rgba(34, 197, 94, 0.35);
-    }
-
-    .readonly-value {
-      font-weight: 600;
-      color: #e2e8f0;
-    }
-
-    .highlight {
-      color: var(--green);
-      font-weight: 700;
-    }
-
-    .highlight small {
-      color: #86efac;
-      font-weight: 500;
-    }
-
-    .hidden-rate-text {
+      border-radius: 6px;
+      background: var(--panel-2);
       color: var(--muted);
-      font-weight: 600;
+    }
+    .rank-badge.top1 {
+      background: var(--primary-soft);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.35);
     }
 
-    .action-btns {
+    .best-pill {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: var(--primary-soft);
+      color: #34d399;
+    }
+
+    .profit-text { color: #34d399; font-weight: 700; }
+    .profit-text small { color: #86efac; font-weight: 500; }
+    .muted-val { color: var(--muted); font-weight: 600; }
+
+    .action-group {
       display: inline-flex;
       gap: 6px;
     }
 
-    /* MOBİL ALT HIZLI BARI */
-    .mobile-bottom-bar {
-      display: none;
+    /* GEÇMİŞ LİSTESİ TASARIMI */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .history-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+      gap: 14px;
+      align-items: center;
+      transition: border-color 0.15s ease;
+    }
+
+    .history-card:hover {
+      border-color: var(--border-strong);
+    }
+
+    .history-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .history-meta {
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .history-stat-label {
+      font-size: 0.7rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .history-stat-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #34d399;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .history-stat-sub {
+      font-size: 0.74rem;
+      color: var(--text-soft);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--muted);
+      font-size: 0.88rem;
     }
 
     /* MODALLAR */
@@ -899,95 +707,53 @@
       display: flex;
       position: fixed;
       inset: 0;
-      background: rgba(4, 8, 15, 0.78);
-      backdrop-filter: blur(5px);
+      background: rgba(4, 7, 12, 0.78);
+      backdrop-filter: blur(4px);
       z-index: 1000;
       align-items: center;
       justify-content: center;
       padding: 16px;
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.2s ease, visibility 0.2s ease;
+      transition: 0.2s ease;
     }
 
-    .modal-overlay.active {
-      opacity: 1;
-      visibility: visible;
-    }
+    .modal-overlay.active { opacity: 1; visibility: visible; }
 
     .modal-box {
       width: 100%;
-      max-width: 550px;
-      background: var(--surface-solid);
-      border: 1px solid var(--border-hover);
+      max-width: 520px;
+      background: var(--panel);
+      border: 1px solid var(--border-strong);
       border-radius: 16px;
-      padding: 20px 22px;
+      padding: 20px;
       max-height: 90vh;
       overflow-y: auto;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.75);
-      transform: translateY(12px);
-      transition: transform 0.2s ease;
     }
 
-    .modal-box.confirm-box,
-    .modal-box.warning-box,
-    .modal-box.info-box {
-      max-width: 445px;
-    }
-
-    .modal-overlay.active .modal-box {
-      transform: translateY(0);
-    }
+    .modal-box.sm { max-width: 420px; }
 
     .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
       padding-bottom: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
-    .modal-header h2 {
-      margin: 0;
-      font-size: 1.08rem;
-    }
+    .modal-header h3 { margin: 0; font-size: 1.02rem; }
 
     .modal-close {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-      background: var(--surface-soft);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--panel-2);
       color: var(--muted);
       border: 1px solid var(--border);
-      font-size: 0.95rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      cursor: pointer;
     }
-
-    .modal-close:hover {
-      background: var(--danger);
-      color: #fff;
-      border-color: var(--danger);
-    }
-
-    .edit-highlight-box {
-      background: rgba(9, 14, 23, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .section-badge {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: var(--accent);
-      margin-bottom: 8px;
-    }
+    .modal-close:hover { background: var(--danger); color: #fff; }
 
     .modal-grid {
       display: grid;
@@ -996,100 +762,24 @@
       margin-bottom: 10px;
     }
 
-    .preset-section {
-      background: rgba(9, 14, 23, 0.8);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
     .preset-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin: 8px 0 14px;
     }
 
     .preset-chip {
-      padding: 6px 10px;
-      font-size: 0.76rem;
-      border-radius: 8px;
-      background: var(--surface-soft);
-      color: var(--accent);
+      padding: 5px 9px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 7px;
+      background: var(--bg);
+      color: var(--cyan);
       border: 1px solid var(--border);
+      cursor: pointer;
     }
-
-    .preset-chip:hover {
-      background: var(--accent);
-      color: #071322;
-      border-color: var(--accent);
-    }
-
-    .confirm-body {
-      text-align: center;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .confirm-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.45rem;
-      background: var(--danger-soft);
-      color: #fca5a5;
-    }
-
-    .confirm-icon.warning {
-      background: var(--amber-soft);
-      color: #fcd34d;
-    }
-
-    .confirm-icon.info {
-      background: var(--accent-soft);
-      color: var(--accent);
-    }
-
-    .confirm-icon.purple {
-      background: var(--purple-soft);
-      color: #e9d5ff;
-    }
-
-    .confirm-title {
-      margin: 4px 0 0;
-      font-size: 1.02rem;
-    }
-
-    .confirm-desc {
-      margin: 0;
-      font-size: 0.85rem;
-      color: var(--muted);
-    }
-
-    .confirm-coin-preview {
-      width: 100%;
-      margin-top: 6px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: rgba(9, 14, 23, 0.85);
-      border: 1px solid var(--border);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-
-    .confirm-coin-preview strong {
-      color: var(--text);
-    }
+    .preset-chip:hover { background: var(--cyan); color: #041318; }
 
     .modal-actions {
       display: flex;
@@ -1098,471 +788,291 @@
       padding-top: 12px;
       border-top: 1px solid var(--border);
     }
+    .modal-actions .btn { flex: 1; }
 
-    .modal-actions .cancel-btn {
-      flex: 1;
-      min-height: 40px;
-      padding: 10px 14px;
-      background: var(--surface-soft);
-      color: var(--text);
-      border: 1px solid var(--border);
+    /* MOBİL ALT NAVİGASYON */
+    .mobile-nav { display: none; }
+
+    @media (max-width: 1080px) {
+      .kpi-grid, .controls-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
-    .modal-actions .btn-primary,
-    .modal-actions .btn-accent,
-    .modal-actions .btn-purple,
-    .modal-actions .btn-danger-solid,
-    .modal-actions .btn-amber-solid {
-      flex: 1.5;
-      min-height: 40px;
-      padding: 10px 14px;
-    }
+    @media (max-width: 860px) {
+      .app-layout { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .content-wrap { padding: 16px 14px 86px; }
+      .topbar { padding: 12px 14px; }
+      .history-card { grid-template-columns: 1fr; gap: 10px; }
 
-    /* TABLET & MOBİL DUYARLILIK */
-    @media (max-width: 980px) {
-      .controls-grid,
-      .summary-strip {
-        grid-template-columns: repeat(2, 1fr);
-      }
-    }
-
-    @media (max-width: 768px) {
-      .page-header {
-        padding: 15px;
-        gap: 12px;
-      }
-
-      .header-right {
-        width: 100%;
-        justify-content: space-between;
-      }
-
-      .clock-widget {
-        flex: 1 1 auto;
-        justify-content: flex-start;
-      }
-
-      .header-actions {
-        flex: 1 1 auto;
-        justify-content: flex-end;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .page-shell {
-        padding: 12px 12px 86px;
-      }
-
-      .card {
-        padding: 15px;
-        border-radius: 14px;
-        margin-bottom: 14px;
-      }
-
-      .brand-logo-box {
-        width: 40px;
-        height: 40px;
-        border-radius: 11px;
-      }
-
-      .brand-svg {
-        width: 23px;
-        height: 23px;
-      }
-
-      .page-header h1 {
-        font-size: 1.05rem;
-      }
-
-      .header-right {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 8px;
-      }
-
-      .clock-widget {
-        width: 100%;
-        justify-content: space-between;
-        padding: 8px 12px;
-      }
-
-      .header-actions {
-        display: none;
-      }
-
-      .controls-grid,
-      .summary-strip,
-      .modal-grid {
-        grid-template-columns: 1fr;
-        gap: 11px;
-      }
-
-      .summary-strip {
-        margin-bottom: 14px;
-      }
-
-      .summary-item {
-        padding: 13px 15px;
-      }
-
-      .table-toolbar {
-        width: 100%;
+      .mobile-nav {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-      }
-
-      .search-input,
-      .sort-select {
-        width: 100%;
-        min-width: 0;
-        grid-column: 1 / -1;
-      }
-
-      .table-toolbar .btn {
-        width: 100%;
-      }
-
-      .table-box {
-        border: none;
-        background: transparent;
-      }
-
-      table, thead, tbody, th, td, tr {
-        display: block;
-      }
-
-      thead {
-        display: none;
-      }
-
-      tbody tr {
-        background: rgba(17, 25, 42, 0.94);
-        border: 1px solid var(--border);
-        border-radius: 14px;
-        padding: 12px 14px;
-        margin-bottom: 12px;
-        box-shadow: 0 10px 24px -16px rgba(0, 0, 0, 0.7);
-      }
-
-      tbody tr.best-row {
-        border-color: rgba(34, 197, 94, 0.45);
-        background: rgba(34, 197, 94, 0.08);
-      }
-
-      tbody td {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        text-align: right;
-        padding: 8px 0;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-        gap: 10px;
-      }
-
-      tbody td:last-child {
-        border-bottom: none;
-        padding-bottom: 0;
-        padding-top: 10px;
-        justify-content: flex-end;
-      }
-
-      tbody td::before {
-        content: attr(data-label);
-        font-size: 0.78rem;
-        font-weight: 600;
-        color: var(--muted);
-        text-align: left;
-        flex-shrink: 0;
-      }
-
-      tbody td:first-child {
-        margin: -12px -14px 6px;
-        padding: 11px 14px;
-        border-radius: 13px 13px 0 0;
-        background: rgba(56, 189, 248, 0.09);
-        border-bottom: 1px solid rgba(56, 189, 248, 0.22);
-      }
-
-      tbody td:first-child::before {
-        color: var(--accent);
-      }
-
-      .action-btns {
-        width: 100%;
-      }
-
-      .action-btns button {
-        flex: 1;
-        min-height: 38px;
-        padding: 8px;
-      }
-
-      /* MOBİL SABİT ALT ÇUBUK */
-      .mobile-bottom-bar {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 8px;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
         position: fixed;
         left: 0;
         right: 0;
         bottom: 0;
-        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
-        background: rgba(9, 14, 23, 0.92);
+        padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(16, 21, 29, 0.96);
         border-top: 1px solid var(--border);
-        backdrop-filter: blur(14px);
+        backdrop-filter: blur(12px);
         z-index: 900;
       }
-
-      .mobile-bottom-bar .btn {
-        width: 100%;
+      .mobile-nav .btn {
         min-height: 40px;
-        padding: 6px 8px;
-        font-size: 0.78rem;
+        padding: 6px 4px;
+        font-size: 0.74rem;
       }
+    }
+
+    @media (max-width: 600px) {
+      .kpi-grid, .controls-grid, .modal-grid { grid-template-columns: 1fr; }
+      .toolbar input[type="search"], .toolbar select { width: 100%; }
     }
   </style>
 </head>
 <body>
-  <div class="page-shell">
-    <header class="page-header">
-      <div class="brand-group">
-        <div class="brand-logo-box" aria-hidden="true">
-          <svg class="brand-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient id="rcLogoGrad" x1="4" y1="3" x2="28" y2="29" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#38bdf8" />
-                <stop offset="55%" stop-color="#6366f1" />
-                <stop offset="100%" stop-color="#a855f7" />
-              </linearGradient>
-            </defs>
-            <rect x="3" y="3" width="26" height="26" rx="8" stroke="url(#rcLogoGrad)" stroke-width="2" />
-            <path class="bolt-path" d="M17.5 6.5L9.5 17.5H15.5L14.2 25.5L22.5 14.5H16.5L17.5 6.5Z" fill="url(#rcLogoGrad)" />
-          </svg>
-        </div>
-
-        <div class="brand-meta">
-          <div class="title-row">
-            <h1>RollerCoin Kazanç & Lig Hesaplayıcı</h1>
-            <span class="live-pill">Canlı</span>
-          </div>
-          <div class="status-line">
-            <span class="status-dot"></span>
-            <span id="statusText">Kurlar ve blok ödülleri yükleniyor...</span>
-          </div>
+  <div class="app-layout">
+    <!-- SOL KENAR ÇUBUĞU -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⚡</div>
+        <div class="brand-text">
+          <h1>RollerCoin Studio</h1>
+          <span>Kazanç & Geçmiş Paneli</span>
         </div>
       </div>
 
-      <div class="header-right">
-        <div class="clock-widget" title="Yerel Saat & Tarih">
-          <div class="clock-ring" aria-hidden="true">
-            <span class="clock-hand" id="clockSecondHand"></span>
-            <span class="clock-center"></span>
+      <div>
+        <div class="nav-group-label">Görünümler</div>
+        <div class="nav-list">
+          <button type="button" class="nav-item active" id="navCalc" onclick="switchView('calculator')">
+            <span>📊 Hesaplayıcı</span>
+            <span class="nav-badge" id="navCoinCount">0</span>
+          </button>
+          <button type="button" class="nav-item" id="navHistory" onclick="switchView('history')">
+            <span>🕘 Geçmiş Listesi</span>
+            <span class="nav-badge" id="navHistoryCount">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="nav-group-label">Hızlı İşlemler</div>
+        <div class="nav-list">
+          <button type="button" class="nav-item" onclick="saveCurrentToHistory()">
+            <span>📌 Geçmişe Kaydet</span>
+          </button>
+          <button type="button" class="nav-item" onclick="openRewardsFetchModal()">
+            <span>📡 Blok Ödülleri</span>
+          </button>
+          <button type="button" class="nav-item" onclick="openAddModal()">
+            <span>➕ Kripto Ekle</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-box">
+        <div class="clock-box">
+          <div>
+            <div class="clock-time" id="liveClockTime">00:00:00</div>
+            <div class="clock-date" id="liveClockDate">-</div>
           </div>
-          <div class="clock-readout">
-            <span class="clock-time" id="liveClockTime">00:00:<span class="clock-sec-pulse" id="liveClockSec">00</span></span>
-            <span class="clock-date" id="liveClockDate">-</span>
-          </div>
+          <span style="font-size: 1.2rem;">🕒</span>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-ghost" onclick="exportBackupJson()">💾 Yedekle (JSON)</button>
+        <button type="button" class="btn btn-ghost" onclick="document.getElementById('importFileInput').click()">📂 Yedekten Yükle</button>
+        <input type="file" id="importFileInput" accept="application/json" style="display:none;" onchange="importBackupJson(event)" />
+      </div>
+    </aside>
+
+    <!-- ANA İÇERİK -->
+    <div class="main-area">
+      <header class="topbar">
+        <div class="status-pill">
+          <span class="dot-live"></span>
+          <span id="statusText">Kurlar ve blok ödülleri yükleniyor...</span>
         </div>
 
-        <div class="header-actions">
-          <button type="button" class="btn btn-purple" id="topbarRewardsBtn" onclick="openRewardsFetchModal()">
-            📡 Blok Ödülleri
-          </button>
-          <button type="button" class="btn btn-outline" id="topbarRefreshBtn" onclick="openRefreshConfirmModal()">
+        <div class="topbar-actions">
+          <button type="button" class="btn btn-cyan" onclick="saveCurrentToHistory()">📌 Geçmişe Kaydet</button>
+          <button type="button" class="btn btn-violet" onclick="openRewardsFetchModal()">📡 Ödüller</button>
+          <button type="button" class="btn btn-ghost" id="topbarRefreshBtn" onclick="openRefreshConfirmModal()">
             <span id="topbarRefreshIcon">🔄</span> <span id="topbarRefreshLabel">Kurlar</span>
           </button>
-          <button type="button" class="btn btn-outline" onclick="exportBackupJson()" title="Verileri JSON olarak indir">
-            💾 Yedekle
-          </button>
-          <button type="button" class="btn btn-outline" onclick="document.getElementById('importFileInput').click()" title="JSON yedeğinden geri yükle">
-            📂 Yükle
-          </button>
-          <input type="file" id="importFileInput" accept="application/json" style="display:none;" onchange="importBackupJson(event)" />
-          <button type="button" class="btn btn-primary" onclick="openAddModal()">
-            + Kripto Ekle
-          </button>
+          <button type="button" class="btn btn-primary" onclick="openAddModal()">+ Kripto Ekle</button>
         </div>
-      </div>
-    </header>
+      </header>
 
-    <section class="card" id="settingsSection">
-      <div class="card-top">
-        <h2>⚙️ Hesaplama & Lig Ayarları</h2>
-        <span class="hint-text">1.000 Gh/s = 1 Th/s · 1.000 Th/s = 1 Ph/s · 1.000 Ph/s = 1 Eh/s · 1.000 Eh/s = 1 Zh/s · 1.000 Zh/s = 1 Yh/s</span>
-      </div>
-
-      <div class="controls-grid">
-        <div class="field">
-          <label for="currencySelect">Para Birimi</label>
-          <select id="currencySelect" onchange="changeCurrency(this.value)">
-            <option value="TRY" selected>Türk Lirası (₺ TRY)</option>
-            <option value="USD">Amerikan Doları ($ USD)</option>
-          </select>
-          <span class="hint-text">Varsayılan görünüm: Türk Lirası</span>
-        </div>
-
-        <div class="field">
-          <label for="leagueSelect">RollerCoin Ligi</label>
-          <select id="leagueSelect" onchange="changeLeague(this.value)"></select>
-        </div>
-
-        <div class="field">
-          <label for="userPower">Senin Kazım Gücün</label>
-          <div class="combo-input">
-            <input type="number" id="userPower" value="15.5" step="any" oninput="syncPowerInput(this.value)" />
-            <select id="userUnit" onchange="syncUnitSelect(this.value)">
-              <option value="GH">Gh/s</option>
-              <option value="TH">Th/s</option>
-              <option value="PH" selected>Ph/s</option>
-              <option value="EH">Eh/s</option>
-              <option value="ZH">Zh/s</option>
-              <option value="YH">Yh/s</option>
-            </select>
-          </div>
-          <span class="hint-text">Anlık olarak günlük/aylık kazanca yansır</span>
-        </div>
-
-        <div class="field">
-          <label for="usdTryRate">USD / TRY Kuru</label>
-          <input type="number" id="usdTryRate" value="34.50" step="0.01" oninput="syncRateInput(this.value)" />
-          <div class="sync-row">
-            <div>
-              <strong>Otomatik Senkronizasyon</strong>
-              <span id="autoSyncStatus">Her 5 dk otomatik çekilir</span>
+      <main class="content-wrap">
+        <!-- GÖRÜNÜM 1: HESAPLAYICI -->
+        <section id="viewCalculator" class="view-section active">
+          <!-- KPI ÖZET -->
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <div class="kpi-label">Kazım Gücün</div>
+              <div class="kpi-value" id="kpiUserPower">15.5 Ph/s</div>
+              <div class="kpi-sub" style="color: var(--cyan);" id="kpiActiveLeague">Lig: Bronze II</div>
             </div>
-            <label class="switch" title="Otomatik blok ödülü ve kur çekmeyi aç/kapat">
-              <input type="checkbox" id="autoSyncToggle" checked onchange="toggleAutoSync(this.checked)" />
-              <span class="slider"></span>
-            </label>
+            <div class="kpi-card">
+              <div class="kpi-label">En Kârlı Coin</div>
+              <div class="kpi-value" id="kpiBestCoin">-</div>
+              <div class="kpi-sub" id="kpiBestDaily">₺0,00 / gün</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">Maks. Aylık Tahmin</div>
+              <div class="kpi-value" id="kpiBestMonthlyMain">₺0,00</div>
+              <div class="kpi-sub" id="kpiBestMonthlySub">$0.00 / ay</div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-label">USD / TRY Kuru</div>
+              <div class="kpi-value" id="kpiUsdTry">₺34,50</div>
+              <div class="kpi-sub" style="color: var(--amber);" id="kpiCoinCount">0 Coin Aktif</div>
+            </div>
           </div>
-        </div>
-      </div>
-    </section>
 
-    <section class="summary-strip" id="summarySection">
-      <div class="summary-item">
-        <div class="s-label">Kazım Gücün</div>
-        <div class="s-val" id="kpiUserPower">15.5 Ph/s</div>
-        <div class="s-sub" style="color: var(--accent);" id="kpiActiveLeague">Lig: Bronze II</div>
-      </div>
+          <!-- AYARLAR PANELİ -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2>⚙️ Hesaplama & Lig Ayarları</h2>
+              <span class="hint">1.000 Gh/s = 1 Th/s · 1.000 Th/s = 1 Ph/s · 1.000 Ph/s = 1 Eh/s</span>
+            </div>
 
-      <div class="summary-item">
-        <div class="s-label">En Kârlı Coin</div>
-        <div class="s-val" id="kpiBestCoin">-</div>
-        <div class="s-sub" id="kpiBestDaily">₺0,00 / gün</div>
-      </div>
+            <div class="controls-grid">
+              <div class="field">
+                <label for="currencySelect">Para Birimi</label>
+                <select id="currencySelect" onchange="changeCurrency(this.value)">
+                  <option value="TRY" selected>Türk Lirası (₺ TRY)</option>
+                  <option value="USD">Amerikan Doları ($ USD)</option>
+                </select>
+              </div>
 
-      <div class="summary-item">
-        <div class="s-label">Maks. Aylık Tahmin</div>
-        <div class="s-val" id="kpiBestMonthlyMain">₺0,00</div>
-        <div class="s-sub" id="kpiBestMonthlySub">$0.00 / ay</div>
-      </div>
+              <div class="field">
+                <label for="leagueSelect">RollerCoin Ligi</label>
+                <select id="leagueSelect" onchange="changeLeague(this.value)"></select>
+              </div>
 
-      <div class="summary-item">
-        <div class="s-label">Dolar Kuru</div>
-        <div class="s-val" id="kpiUsdTry">₺34,50</div>
-        <div class="s-sub" style="color: var(--amber);" id="kpiCoinCount">5 Coin Aktif</div>
-      </div>
-    </section>
+              <div class="field">
+                <label for="userPower">Senin Kazım Gücün</label>
+                <div class="combo-input">
+                  <input type="number" id="userPower" value="15.5" step="any" oninput="syncPowerInput(this.value)" />
+                  <select id="userUnit" onchange="syncUnitSelect(this.value)">
+                    <option value="GH">Gh/s</option>
+                    <option value="TH">Th/s</option>
+                    <option value="PH" selected>Ph/s</option>
+                    <option value="EH">Eh/s</option>
+                    <option value="ZH">Zh/s</option>
+                    <option value="YH">Yh/s</option>
+                  </select>
+                </div>
+              </div>
 
-    <section class="card" id="tableSection" style="margin-bottom: 0;">
-      <div class="card-top">
-        <h2>
-          Lig Kripto Kazanç Karşılaştırması
-          <span class="league-tag" id="tableLeagueBadge">Bronze II</span>
-        </h2>
-        <div class="table-toolbar">
-          <input
-            type="search"
-            id="coinSearchInput"
-            class="search-input"
-            placeholder="🔍 Coin ara (BTC, RLT...)"
-            oninput="updateSearchQuery(this.value)"
-          />
-          <select id="sortSelect" class="sort-select" onchange="changeSortMode(this.value)" title="Sıralama Ölçütü">
-            <option value="profit_desc" selected>🏆 En Kârlı (Yüksek → Düşük)</option>
-            <option value="profit_asc">📉 En Az Kârlı (Düşük → Yüksek)</option>
-            <option value="default">📋 Varsayılan Lig Sırası</option>
-            <option value="symbol_asc">🔤 Coin Adı (A → Z)</option>
-          </select>
-          <button type="button" class="btn btn-outline" onclick="openResetModal()">♻️ Ligi Sıfırla</button>
-          <button type="button" class="btn btn-primary" onclick="openAddModal()">+ Yeni Kripto Ekle</button>
-        </div>
-      </div>
+              <div class="field">
+                <label for="usdTryRate">USD / TRY Kuru</label>
+                <input type="number" id="usdTryRate" value="34.50" step="0.01" oninput="syncRateInput(this.value)" />
+                <div class="sync-box">
+                  <div>
+                    <strong>Otomatik Senkronizasyon</strong>
+                    <span id="autoSyncStatus">Her 5 dk otomatik</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox" id="autoSyncToggle" checked onchange="toggleAutoSync(this.checked)" />
+                    <span class="slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>
 
-      <div class="portfolio-banner">
-        <div>
-          <strong>📊 Lig Havuzu Tahmini</strong> · Gücünü tek bir coine yönlendirdiğinde oluşan tahmini potansiyel
-        </div>
-        <div class="portfolio-totals">
-          <span>En Yüksek Günlük: <b id="bannerDailyTotal">₺0,00</b></span>
-          <span>En Yüksek Aylık: <b id="bannerMonthlyTotal">₺0,00</b></span>
-        </div>
-      </div>
+          <!-- KRİPTO TABLOSU -->
+          <div class="panel" style="margin-bottom: 0;">
+            <div class="panel-header">
+              <h2>
+                Lig Kripto Karşılaştırması
+                <span class="tag-pill" id="tableLeagueBadge">Bronze II</span>
+              </h2>
+              <div class="toolbar">
+                <input type="search" id="coinSearchInput" placeholder="🔍 Coin ara..." oninput="updateSearchQuery(this.value)" />
+                <select id="sortSelect" onchange="changeSortMode(this.value)">
+                  <option value="profit_desc" selected>🏆 En Kârlı (Yüksek → Düşük)</option>
+                  <option value="profit_asc">📉 En Az Kârlı (Düşük → Yüksek)</option>
+                  <option value="default">📋 Varsayılan Sıra</option>
+                  <option value="symbol_asc">🔤 Coin Adı (A → Z)</option>
+                </select>
+                <button type="button" class="btn btn-ghost btn-sm" onclick="openResetModal()">♻️ Ligi Sıfırla</button>
+              </div>
+            </div>
 
-      <div class="table-box">
-        <table>
-          <thead>
-            <tr>
-              <th>Coin</th>
-              <th id="thPrice">Anlık Kur (₺ / $)</th>
-              <th>Lig Ağ Gücü & Birimi</th>
-              <th>Lig Blok Ödülü</th>
-              <th>Günlük Kazanç (Coin)</th>
-              <th class="sortable-th" id="thDaily" onclick="toggleProfitSort()" title="Kârlılığa göre sıralamayı değiştir">
-                Günlük (₺ / $) <span id="sortArrowDaily">↓</span>
-              </th>
-              <th class="sortable-th" id="thMonthly" onclick="toggleProfitSort()" title="Kârlılığa göre sıralamayı değiştir">
-                Aylık (₺ / $) <span id="sortArrowMonthly">↓</span>
-              </th>
-              <th>İşlem</th>
-            </tr>
-          </thead>
-          <tbody id="coinTableBody"></tbody>
-        </table>
-      </div>
-    </section>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Coin</th>
+                    <th id="thPrice">Anlık Kur (₺ / $)</th>
+                    <th>Lig Ağ Gücü</th>
+                    <th>Blok Ödülü</th>
+                    <th>Günlük (Coin)</th>
+                    <th class="sortable" id="thDaily" onclick="toggleProfitSort()">Günlük (₺ / $) <span id="sortArrowDaily">↓</span></th>
+                    <th class="sortable" id="thMonthly" onclick="toggleProfitSort()">Aylık (₺ / $) <span id="sortArrowMonthly">↓</span></th>
+                    <th>İşlem</th>
+                  </tr>
+                </thead>
+                <tbody id="coinTableBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- GÖRÜNÜM 2: GEÇMİŞ LİSTESİ -->
+        <section id="viewHistory" class="view-section">
+          <div class="panel">
+            <div class="panel-header">
+              <h2>
+                🕘 Hesaplama Geçmişi
+                <span class="tag-pill" id="historyTotalBadge">0 Kayıt</span>
+              </h2>
+              <div class="toolbar">
+                <input type="search" id="historySearchInput" placeholder="🔍 Lig veya coin ara..." oninput="renderHistoryList()" />
+                <button type="button" class="btn btn-primary btn-sm" onclick="saveCurrentToHistory()">📌 Şu Anki Durumu Kaydet</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="clearAllHistory()">🗑️ Tümünü Temizle</button>
+              </div>
+            </div>
+
+            <div id="historyListContainer" class="history-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
   </div>
 
-  <!-- MOBİL ALT HIZLI BARI -->
-  <nav class="mobile-bottom-bar" aria-label="Hızlı işlemler">
-    <button type="button" class="btn btn-purple" onclick="openRewardsFetchModal()">📡 Ödüller</button>
-    <button type="button" class="btn btn-outline" id="mobileRefreshBtn" onclick="openRefreshConfirmModal()">
-      <span id="mobileRefreshIcon">🔄</span> <span id="mobileRefreshLabel">Kurlar</span>
-    </button>
+  <!-- MOBİL ALT MENÜ -->
+  <nav class="mobile-nav">
+    <button type="button" class="btn btn-ghost" onclick="switchView('calculator')">📊 Tablo</button>
+    <button type="button" class="btn btn-ghost" onclick="switchView('history')">🕘 Geçmiş</button>
+    <button type="button" class="btn btn-cyan" onclick="saveCurrentToHistory()">📌 Kaydet</button>
     <button type="button" class="btn btn-primary" onclick="openAddModal()">+ Ekle</button>
   </nav>
 
-  <!-- BLOK ÖDÜLLERİNİ ÇEKME MODALI -->
+  <!-- BLOK ÖDÜLLERİ MODALI -->
   <div class="modal-overlay" id="rewardsFetchModal" onclick="handleOverlayClick(event, 'rewardsFetchModal')">
-    <div class="modal-box info-box">
+    <div class="modal-box sm">
       <div class="modal-header">
-        <h2>📡 Blok Ödülü & Ağ Gücü Çek</h2>
-        <button type="button" class="modal-close" onclick="closeRewardsFetchModal()" title="Kapat">✕</button>
+        <h3>📡 Blok Ödülü Çek</h3>
+        <button type="button" class="modal-close" onclick="closeRewardsFetchModal()">✕</button>
       </div>
-
-      <div class="confirm-body">
-        <div class="confirm-icon purple">🛰️</div>
-        <h3 class="confirm-title"><span id="rewardsModalLeagueName">Bronze II</span> blok ödülleri çekilsin mi?</h3>
-        <p class="confirm-desc">
-          Canlı API/Proxy kaynağından blok ödülleri çekilir; erişim sağlanamazsa seçili ligin güncel resmi ödül havuzu uygulanır (silinen coinler geri getirilmez).
-        </p>
-
-        <div class="field" style="width: 100%; text-align: left; margin-top: 6px;">
-          <label for="customRewardsEndpoint">Özel JSON / Proxy API URL (İsteğe Bağlı)</label>
-          <input type="url" id="customRewardsEndpoint" placeholder="https://ornek-proxy.workers.dev/rollercoin" onchange="saveCustomEndpoint(this.value)" />
-        </div>
-
-        <div class="confirm-coin-preview">
-          <span>Hedef Lig: <strong id="rewardsModalLeagueBadge">Bronze II</strong></span>
-          <span>Otomatik Mod: <strong id="rewardsModalAutoState">Aktif (5 dk)</strong></span>
-        </div>
+      <p class="hint" style="margin-top:0;">
+        <strong id="rewardsModalLeagueName" style="color:var(--text);">Bronze II</strong> ligi için canlı API/Proxy üzerinden blok ödülleri çekilir; erişilemezse resmi havuz uygulanır.
+      </p>
+      <div class="field">
+        <label for="customRewardsEndpoint">Özel JSON / Proxy URL (İsteğe Bağlı)</label>
+        <input type="url" id="customRewardsEndpoint" placeholder="https://ornek-proxy.workers.dev/rollercoin" onchange="saveCustomEndpoint(this.value)" />
       </div>
-
       <div class="modal-actions">
-        <button type="button" class="cancel-btn" onclick="closeRewardsFetchModal()">Vazgeç</button>
-        <button type="button" class="btn btn-purple" onclick="confirmFetchBlockRewards()">📡 Şimdi Çek</button>
+        <button type="button" class="btn btn-ghost" onclick="closeRewardsFetchModal()">Vazgeç</button>
+        <button type="button" class="btn btn-violet" onclick="confirmFetchBlockRewards()">📡 Şimdi Çek</button>
       </div>
     </div>
   </div>
@@ -1571,30 +1081,26 @@
   <div class="modal-overlay" id="addCoinModal" onclick="handleOverlayClick(event, 'addCoinModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>➕ Lige Yeni Kripto Ekle</h2>
-        <button type="button" class="modal-close" onclick="closeAddModal()" title="Kapat">✕</button>
+        <h3>➕ Lige Yeni Kripto Ekle</h3>
+        <button type="button" class="modal-close" onclick="closeAddModal()">✕</button>
       </div>
-
-      <div class="preset-section">
-        <label>RollerCoin Kripto Şablonları</label>
-        <div class="preset-bar">
-          <button type="button" class="preset-chip" onclick="fillPreset('RLT', '', 1.0)">RLT</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('RST', '', 0.01)">RST</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('HMT', '', 0.01)">HMT</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('BTC', 'bitcoin', 0)">BTC</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('ETH', 'ethereum', 0)">ETH</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('BNB', 'binancecoin', 0)">BNB</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('POL', 'polygon-ecosystem-token', 0)">POL</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('SOL', 'solana', 0)">SOL</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('TRX', 'tron', 0)">TRX</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('DOGE', 'dogecoin', 0)">DOGE</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('LTC', 'litecoin', 0)">LTC</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('XRP', 'ripple', 0)">XRP</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('ALGO', 'algorand', 0)">ALGO</button>
-          <button type="button" class="preset-chip" onclick="fillPreset('USDT', 'tether', 0)">USDT</button>
-        </div>
+      <label>Hızlı Şablonlar</label>
+      <div class="preset-bar">
+        <button type="button" class="preset-chip" onclick="fillPreset('RLT', '', 1.0)">RLT</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('RST', '', 0.01)">RST</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('HMT', '', 0.01)">HMT</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('BTC', 'bitcoin', 0)">BTC</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('ETH', 'ethereum', 0)">ETH</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('BNB', 'binancecoin', 0)">BNB</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('POL', 'polygon-ecosystem-token', 0)">POL</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('SOL', 'solana', 0)">SOL</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('TRX', 'tron', 0)">TRX</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('DOGE', 'dogecoin', 0)">DOGE</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('LTC', 'litecoin', 0)">LTC</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('XRP', 'ripple', 0)">XRP</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('ALGO', 'algorand', 0)">ALGO</button>
+        <button type="button" class="preset-chip" onclick="fillPreset('USDT', 'tether', 1.0)">USDT</button>
       </div>
-
       <div class="modal-grid">
         <div class="field">
           <label for="newSymbol">Coin Sembolü *</label>
@@ -1605,12 +1111,11 @@
           <input type="text" id="newApiId" placeholder="Örn: algorand" />
         </div>
       </div>
-
       <div class="modal-grid">
         <div class="field">
-          <label for="newNetPower">Lig Ağ Gücü & Birimi *</label>
+          <label for="newNetPower">Lig Ağ Gücü *</label>
           <div class="combo-input">
-            <input type="number" id="newNetPower" placeholder="Örn: 650" step="any" />
+            <input type="number" id="newNetPower" placeholder="650" step="any" />
             <select id="newNetUnit">
               <option value="GH">Gh/s</option>
               <option value="TH">Th/s</option>
@@ -1623,23 +1128,21 @@
         </div>
         <div class="field">
           <label for="newBlockReward">Blok Ödülü *</label>
-          <input type="number" id="newBlockReward" placeholder="Örn: 28.11" step="any" />
+          <input type="number" id="newBlockReward" placeholder="28.11" step="any" />
         </div>
       </div>
-
-      <div class="modal-grid" style="margin-bottom: 0;">
+      <div class="modal-grid">
         <div class="field">
-          <label for="newBlockTime">Blok Süresi (Saniye)</label>
+          <label for="newBlockTime">Blok Süresi (sn)</label>
           <input type="number" id="newBlockTime" value="600" />
         </div>
         <div class="field">
           <label for="newManualPrice">Sabit USD Fiyatı</label>
-          <input type="number" id="newManualPrice" placeholder="Örn: 1.00" step="any" />
+          <input type="number" id="newManualPrice" placeholder="1.00" step="any" />
         </div>
       </div>
-
       <div class="modal-actions">
-        <button type="button" class="cancel-btn" onclick="closeAddModal()">Vazgeç</button>
+        <button type="button" class="btn btn-ghost" onclick="closeAddModal()">Vazgeç</button>
         <button type="button" class="btn btn-primary" onclick="addCoin()">Tabloya Ekle</button>
       </div>
     </div>
@@ -1649,34 +1152,29 @@
   <div class="modal-overlay" id="editCoinModal" onclick="handleOverlayClick(event, 'editCoinModal')">
     <div class="modal-box">
       <div class="modal-header">
-        <h2>✏️ <span id="editModalTitle">BTC</span> Değerlerini Düzenle</h2>
-        <button type="button" class="modal-close" onclick="closeEditModal()" title="Kapat">✕</button>
+        <h3>✏️ <span id="editModalTitle">BTC</span> Düzenle</h3>
+        <button type="button" class="modal-close" onclick="closeEditModal()">✕</button>
       </div>
-
-      <div class="edit-highlight-box">
-        <span class="section-badge">Lig Ağ Gücü & Blok Ödülü</span>
-        <div class="modal-grid" style="margin-bottom: 0;">
-          <div class="field">
-            <label for="editNetPower">Lig Ağ Gücü & Birimi *</label>
-            <div class="combo-input">
-              <input type="number" id="editNetPower" step="any" />
-              <select id="editNetUnit">
-                <option value="GH">Gh/s</option>
-                <option value="TH">Th/s</option>
-                <option value="PH">Ph/s</option>
-                <option value="EH">Eh/s</option>
-                <option value="ZH">Zh/s</option>
-                <option value="YH">Yh/s</option>
-              </select>
-            </div>
-          </div>
-          <div class="field">
-            <label for="editBlockReward">Blok Ödülü *</label>
-            <input type="number" id="editBlockReward" step="any" />
+      <div class="modal-grid">
+        <div class="field">
+          <label for="editNetPower">Lig Ağ Gücü *</label>
+          <div class="combo-input">
+            <input type="number" id="editNetPower" step="any" />
+            <select id="editNetUnit">
+              <option value="GH">Gh/s</option>
+              <option value="TH">Th/s</option>
+              <option value="PH">Ph/s</option>
+              <option value="EH">Eh/s</option>
+              <option value="ZH">Zh/s</option>
+              <option value="YH">Yh/s</option>
+            </select>
           </div>
         </div>
+        <div class="field">
+          <label for="editBlockReward">Blok Ödülü *</label>
+          <input type="number" id="editBlockReward" step="any" />
+        </div>
       </div>
-
       <div class="modal-grid">
         <div class="field">
           <label for="editSymbol">Coin Sembolü *</label>
@@ -1684,13 +1182,12 @@
         </div>
         <div class="field">
           <label for="editApiId">CoinGecko API ID</label>
-          <input type="text" id="editApiId" placeholder="Boşsa sabit fiyat kullanılır" />
+          <input type="text" id="editApiId" />
         </div>
       </div>
-
-      <div class="modal-grid" style="margin-bottom: 0;">
+      <div class="modal-grid">
         <div class="field">
-          <label for="editBlockTime">Blok Süresi (Saniye)</label>
+          <label for="editBlockTime">Blok Süresi (sn)</label>
           <input type="number" id="editBlockTime" />
         </div>
         <div class="field">
@@ -1698,112 +1195,67 @@
           <input type="number" id="editManualPrice" step="any" />
         </div>
       </div>
-
       <div class="modal-actions">
-        <button type="button" class="cancel-btn" onclick="closeEditModal()">Vazgeç</button>
-        <button type="button" class="btn btn-accent" onclick="saveEditedCoin()">Kaydet</button>
+        <button type="button" class="btn btn-ghost" onclick="closeEditModal()">Vazgeç</button>
+        <button type="button" class="btn btn-primary" onclick="saveEditedCoin()">Kaydet</button>
       </div>
     </div>
   </div>
 
   <!-- KUR GÜNCELLEME ONAY MODALI -->
   <div class="modal-overlay" id="refreshConfirmModal" onclick="handleOverlayClick(event, 'refreshConfirmModal')">
-    <div class="modal-box info-box">
+    <div class="modal-box sm">
       <div class="modal-header">
-        <h2>🔄 Kur Güncelleme Onayı</h2>
-        <button type="button" class="modal-close" onclick="closeRefreshConfirmModal()" title="Kapat">✕</button>
+        <h3>🔄 Kur Güncelleme</h3>
+        <button type="button" class="modal-close" onclick="closeRefreshConfirmModal()">✕</button>
       </div>
-
-      <div class="confirm-body">
-        <div class="confirm-icon info">💱</div>
-        <h3 class="confirm-title">Canlı kurlar şimdi güncellensin mi?</h3>
-        <p class="confirm-desc">
-          CoinGecko üzerinden anlık kripto fiyatları ve USD/TRY kuru çekilir. Sonrasında <strong>30 saniye</strong> bekleme süresi uygulanır.
-        </p>
-        <div class="confirm-coin-preview">
-          <span>Mevcut Kur: <strong id="refreshPreviewRate">₺34,50</strong></span>
-          <span>Kaynak: <strong>CoinGecko API</strong></span>
-        </div>
-      </div>
-
+      <p class="hint" style="margin-top:0;">
+        CoinGecko üzerinden canlı kripto fiyatları ve USD/TRY kuru güncellenecek (30 sn bekleme süresi uygulanır).
+      </p>
       <div class="modal-actions">
-        <button type="button" class="cancel-btn" onclick="closeRefreshConfirmModal()">Vazgeç</button>
-        <button type="button" class="btn btn-accent" onclick="confirmRefreshPrices()">Evet, Güncelle</button>
+        <button type="button" class="btn btn-ghost" onclick="closeRefreshConfirmModal()">Vazgeç</button>
+        <button type="button" class="btn btn-primary" onclick="confirmRefreshPrices()">Güncelle</button>
       </div>
     </div>
   </div>
 
   <!-- SİLME ONAY MODALI -->
   <div class="modal-overlay" id="deleteConfirmModal" onclick="handleOverlayClick(event, 'deleteConfirmModal')">
-    <div class="modal-box confirm-box">
+    <div class="modal-box sm">
       <div class="modal-header">
-        <h2>🗑️ Kripto Silme Onayı</h2>
-        <button type="button" class="modal-close" onclick="closeDeleteModal()" title="Kapat">✕</button>
+        <h3>🗑️ Kripto Sil</h3>
+        <button type="button" class="modal-close" onclick="closeDeleteModal()">✕</button>
       </div>
-
-      <div class="confirm-body">
-        <div class="confirm-icon">⚠️</div>
-        <h3 class="confirm-title"><span id="deleteCoinName">BTC</span> tablodan silinsin mi?</h3>
-        <p class="confirm-desc">Seçili kripto para aktif lig listesinden kaldırılır ve otomatik senkronizasyonda geri getirilmez.</p>
-        <div class="confirm-coin-preview">
-          <span>Coin: <strong id="deleteCoinPreviewSymbol">BTC</strong></span>
-          <span id="deleteCoinPreviewMeta">Lig Ağ Gücü: -</span>
-        </div>
-      </div>
-
+      <p class="hint" style="margin-top:0;">
+        <strong id="deleteCoinName" style="color:var(--text);">BTC</strong> aktif lig listesinden kaldırılsın mı?
+      </p>
       <div class="modal-actions">
-        <button type="button" class="cancel-btn" onclick="closeDeleteModal()">Vazgeç</button>
-        <button type="button" class="btn btn-danger-solid" onclick="confirmDeleteCoin()">Evet, Sil</button>
+        <button type="button" class="btn btn-ghost" onclick="closeDeleteModal()">Vazgeç</button>
+        <button type="button" class="btn btn-danger" onclick="confirmDeleteCoin()">Evet, Sil</button>
       </div>
     </div>
   </div>
 
   <!-- LİG SIFIRLAMA MODALI -->
   <div class="modal-overlay" id="resetConfirmModal" onclick="handleOverlayClick(event, 'resetConfirmModal')">
-    <div class="modal-box warning-box">
+    <div class="modal-box sm">
       <div class="modal-header">
-        <h2>⚠️ Ligi Sıfırlama Onayı</h2>
-        <button type="button" class="modal-close" onclick="closeResetModal()" title="Kapat">✕</button>
+        <h3>♻️ Ligi Sıfırla</h3>
+        <button type="button" class="modal-close" onclick="closeResetModal()">✕</button>
       </div>
-
-      <div class="confirm-body">
-        <div class="confirm-icon warning">♻️</div>
-        <h3 class="confirm-title"><span id="resetLeagueName">Bronze II</span> ligi varsayılana dönsün mü?</h3>
-        <p class="confirm-desc">
-          Bu ligdeki özel değişiklikler ve silinen coin kayıtları sıfırlanır; varsayılan kripto havuzu yüklenir.
-        </p>
-        <div class="confirm-coin-preview">
-          <span>Mevcut: <strong id="resetCurrentCount">-</strong></span>
-          <span>Varsayılan: <strong id="resetTargetCount">-</strong></span>
-        </div>
-      </div>
-
+      <p class="hint" style="margin-top:0;">
+        <strong id="resetLeagueName" style="color:var(--text);">Bronze II</strong> ligindeki tüm özel düzenlemeler sıfırlanıp varsayılan havuz yüklenecek.
+      </p>
       <div class="modal-actions">
-        <button type="button" class="cancel-btn" onclick="closeResetModal()">Vazgeç</button>
-        <button type="button" class="btn btn-amber-solid" onclick="confirmResetCoins()">Evet, Sıfırla</button>
+        <button type="button" class="btn btn-ghost" onclick="closeResetModal()">Vazgeç</button>
+        <button type="button" class="btn btn-amber" onclick="confirmResetCoins()">Evet, Sıfırla</button>
       </div>
     </div>
   </div>
 
   <script>
-    const unitMultipliers = {
-      GH: 1,
-      TH: 1e3,
-      PH: 1e6,
-      EH: 1e9,
-      ZH: 1e12,
-      YH: 1e15
-    };
-
-    const unitLabels = {
-      GH: 'Gh/s',
-      TH: 'Th/s',
-      PH: 'Ph/s',
-      EH: 'Eh/s',
-      ZH: 'Zh/s',
-      YH: 'Yh/s'
-    };
-
+    const unitMultipliers = { GH: 1, TH: 1e3, PH: 1e6, EH: 1e9, ZH: 1e12, YH: 1e15 };
+    const unitLabels = { GH: 'Gh/s', TH: 'Th/s', PH: 'Ph/s', EH: 'Eh/s', ZH: 'Zh/s', YH: 'Yh/s' };
     const hiddenRateCoins = new Set(['RLT', 'RST']);
 
     const coinCatalog = {
@@ -1824,119 +1276,50 @@
     };
 
     const leaguesData = {
-      bronze_1: {
-        name: 'Bronze I', slug: 'bronze-1', group: 'Bronze Ligleri', rangeLabel: '0 – 5 Ph/s', minGh: 0, maxGh: 5e6,
-        rewards: { RLT: 1.807117, RST: 96.379255, BTC: 0.000005, LTC: 0.002894 },
-        defaultNetPower: 110, defaultNetUnit: 'PH'
-      },
-      bronze_2: {
-        name: 'Bronze II', slug: 'bronze-2', group: 'Bronze Ligleri', rangeLabel: '5 – 30 Ph/s', minGh: 5e6, maxGh: 30e6,
-        rewards: { RLT: 0.189194, RST: 28.379134, BTC: 0.000001, BNB: 0.000107, LTC: 0.001075 },
-        defaultNetPower: 220, defaultNetUnit: 'PH'
-      },
-      bronze_3: {
-        name: 'Bronze III', slug: 'bronze-3', group: 'Bronze Ligleri', rangeLabel: '30 – 100 Ph/s', minGh: 30e6, maxGh: 100e6,
-        rewards: { RLT: 1.574151, RST: 125.929462, BTC: 0.000007, BNB: 0.000778, POL: 5.923755, LTC: 0.004443 },
-        defaultNetPower: 480, defaultNetUnit: 'PH'
-      },
-      silver_1: {
-        name: 'Silver I', slug: 'silver-1', group: 'Silver Ligleri', rangeLabel: '100 – 200 Ph/s', minGh: 100e6, maxGh: 200e6,
-        rewards: { RLT: 1.264447, RST: 79.025905, XRP: 0.372386, BTC: 0.000006, BNB: 0.000209, POL: 2.085333, LTC: 0.002979, USDT: 0.1024 },
-        defaultNetPower: 750, defaultNetUnit: 'PH'
-      },
-      silver_2: {
-        name: 'Silver II', slug: 'silver-2', group: 'Silver Ligleri', rangeLabel: '200 – 500 Ph/s', minGh: 200e6, maxGh: 500e6,
-        rewards: { RLT: 0.519964, RST: 47.265362, XRP: 0.088534, DOGE: 4.87, BTC: 0.000003, BNB: 0.000089, POL: 0.885432, LTC: 0.001771, USDT: 0.2052 },
-        defaultNetPower: 1.15, defaultNetUnit: 'EH'
-      },
-      silver_3: {
-        name: 'Silver III', slug: 'silver-3', group: 'Silver Ligleri', rangeLabel: '500 Ph/s – 1 Eh/s', minGh: 500e6, maxGh: 1e9,
-        rewards: { RLT: 1.764177, RST: 132.31485, XRP: 0.330724, DOGE: 4.9605, BTC: 0.000006, ETH: 0.000207, BNB: 0.000413, POL: 2.480304, LTC: 0.006201, USDT: 0.2573 },
-        defaultNetPower: 1.85, defaultNetUnit: 'EH'
-      },
-      gold_1: {
-        name: 'Gold I', slug: 'gold-1', group: 'Gold Ligleri', rangeLabel: '1 – 2 Eh/s', minGh: 1e9, maxGh: 2e9,
-        rewards: { RLT: 1.994089, RST: 132.935655, XRP: 0.363712, TRX: 2.424579, DOGE: 9.795, BTC: 0.000015, ETH: 0.000351, BNB: 0.000909, POL: 4.094422, LTC: 0.006127, USDT: 0.3714 },
-        defaultNetPower: 2.6, defaultNetUnit: 'EH'
-      },
-      gold_2: {
-        name: 'Gold II', slug: 'gold-2', group: 'Gold Ligleri', rangeLabel: '2 – 5 Eh/s', minGh: 2e9, maxGh: 5e9,
-        rewards: { RLT: 2.203416, RST: 165.252953, HMT: 71.609606, XRP: 0.173752, TRX: 2.146165, DOGE: 8.2572, BTC: 0.000007, ETH: 0.000276, BNB: 0.000511, POL: 2.66258, SOL: 0.007893, LTC: 0.002684, USDT: 0.330455 },
-        defaultNetPower: 3.4, defaultNetUnit: 'EH'
-      },
-      gold_3: {
-        name: 'Gold III', slug: 'gold-3', group: 'Gold Ligleri', rangeLabel: '5 – 15 Eh/s', minGh: 5e9, maxGh: 15e9,
-        rewards: { RLT: 3.597755, RST: 224.860343, HMT: 1394.134244, XRP: 0.579108, TRX: 6.618538, DOGE: 25.0682, BTC: 0.000025, ETH: 0.000479, BNB: 0.001406, POL: 5.588471, SOL: 0.016765, LTC: 0.008352, USDT: 1.484104 },
-        defaultNetPower: 6.8, defaultNetUnit: 'EH'
-      },
-      platinum_1: {
-        name: 'Platinum I', slug: 'platinum-1', group: 'Platinum Ligleri', rangeLabel: '15 – 50 Eh/s', minGh: 15e9, maxGh: 50e9,
-        rewards: { RLT: 4.417818, RST: 321.293781, HMT: 3132.614654, XRP: 0.931059, TRX: 17.504569, DOGE: 24.827, BTC: 0.000032, ETH: 0.000956, BNB: 0.00175, POL: 11.141474, SOL: 0.023717, LTC: 0.015047, ALGO: 28.113239, USDT: 2.409691 },
-        defaultNetPower: 14.5, defaultNetUnit: 'EH'
-      },
-      platinum_2: {
-        name: 'Platinum II', slug: 'platinum-2', group: 'Platinum Ligleri', rangeLabel: '50 – 100 Eh/s', minGh: 50e9, maxGh: 100e9,
-        rewards: { RLT: 2.079749, RST: 166.381784, HMT: 2380.922841, XRP: 0.758335, TRX: 12.891142, DOGE: 19.1469, BTC: 0.000021, ETH: 0.000731, BNB: 0.001137, POL: 7.317374, SOL: 0.02781, LTC: 0.009575, ALGO: 11.646703, USDT: 1.497425 },
-        defaultNetPower: 22.0, defaultNetUnit: 'EH'
-      },
-      platinum_3: {
-        name: 'Platinum III', slug: 'platinum-3', group: 'Platinum Ligleri', rangeLabel: '100 – 200 Eh/s', minGh: 100e9, maxGh: 200e9,
-        rewards: { RLT: 1.48352, RST: 111.591451, HMT: 2552.803758, XRP: 0.603105, TRX: 13.410191, DOGE: 17.4708, BTC: 0.000017, ETH: 0.000715, BNB: 0.001019, POL: 6.679066, SOL: 0.035291, LTC: 0.008019, ALGO: 9.043235, USDT: 1.612735 },
-        defaultNetPower: 35.0, defaultNetUnit: 'EH'
-      },
-      diamond_1: {
-        name: 'Diamond I', slug: 'diamond-1', group: 'Diamond Ligleri', rangeLabel: '200 – 400 Eh/s', minGh: 200e9, maxGh: 400e9,
-        rewards: { RST: 104.712286, XRP: 1.174009, TRX: 4.790121, DOGE: 21.8184, BTC: 0.000019, ETH: 0.000725, BNB: 0.001315, POL: 13.595132, SOL: 0.010875, LTC: 0.019917, ALGO: 24.083789, USDT: 1.675426 },
-        defaultNetPower: 52.0, defaultNetUnit: 'EH'
-      },
-      diamond_2: {
-        name: 'Diamond II', slug: 'diamond-2', group: 'Diamond Ligleri', rangeLabel: '400 Eh/s – 10 Zh/s', minGh: 400e9, maxGh: 10e12,
-        rewards: { RST: 40.315299, XRP: 0.858247, TRX: 3.269434, DOGE: 28.8944, BTC: 0.000026, ETH: 0.000552, BNB: 0.002125, POL: 11.042982, SOL: 0.011836, LTC: 0.020634, ALGO: 31.80427, USDT: 2.687719 },
-        defaultNetPower: 85.0, defaultNetUnit: 'EH'
-      },
-      diamond_3: {
-        name: 'Diamond III', slug: 'diamond-3', group: 'Diamond Ligleri', rangeLabel: '10 – 50 Zh/s', minGh: 10e12, maxGh: 50e12,
-        rewards: { RST: 34.289117, XRP: 0.708437, TRX: 2.904668, DOGE: 23.8275, BTC: 0.000021, ETH: 0.000465, BNB: 0.001729, POL: 9.120475, SOL: 0.009851, LTC: 0.017272, ALGO: 26.027013, USDT: 2.026206 },
-        defaultNetPower: 130.0, defaultNetUnit: 'EH'
-      },
-      titan_1: {
-        name: 'Titan I', slug: 'titan-1', group: 'Titan & Emerald Ligleri', rangeLabel: '50 – 150 Zh/s', minGh: 50e12, maxGh: 150e12,
-        rewards: { RST: 37.46125, XRP: 0.78358, TRX: 3.202283, DOGE: 26.0611, BTC: 0.000023, ETH: 0.000528, BNB: 0.001908, POL: 10.441521, SOL: 0.011242, LTC: 0.018873, ALGO: 29.032556, USDT: 1.3886 },
-        defaultNetPower: 190.0, defaultNetUnit: 'EH'
-      },
-      titan_2: {
-        name: 'Titan II', slug: 'titan-2', group: 'Titan & Emerald Ligleri', rangeLabel: '150 – 400 Zh/s', minGh: 150e12, maxGh: 400e12,
-        rewards: { RST: 34.341795, XRP: 0.641846, TRX: 2.602143, DOGE: 21.6839, BTC: 0.000017, ETH: 0.000434, BNB: 0.001561, POL: 8.500178, SOL: 0.009194, LTC: 0.015265, ALGO: 23.270678, USDT: 1.161 },
-        defaultNetPower: 260.0, defaultNetUnit: 'EH'
-      },
-      titan_3: {
-        name: 'Titan III', slug: 'titan-3', group: 'Titan & Emerald Ligleri', rangeLabel: '400 Zh/s – 1 Yh/s', minGh: 400e12, maxGh: 1e15,
-        rewards: { RST: 58.29121, XRP: 1.277949, TRX: 5.308089, DOGE: 43.448, BTC: 0.000039, ETH: 0.000845, BNB: 0.003146, POL: 17.418455, SOL: 0.018677, LTC: 0.031455, ALGO: 47.928277, USDT: 2.5519 },
-        defaultNetPower: 380.0, defaultNetUnit: 'EH'
-      },
-      emerald_1: {
-        name: 'Emerald I', slug: 'emerald-1', group: 'Titan & Emerald Ligleri', rangeLabel: '1+ Yh/s (Üst Lig)', minGh: 1e15, maxGh: 5e15,
-        rewards: { RST: 254.8733, XRP: 0.4644, TRX: 1.7414, DOGE: 6.7718, BTC: 0.00000648, ETH: 0.0001934, BNB: 0.000387, POL: 3.8696, SOL: 0.0065782, LTC: 0.009674, ALGO: 9.7872, USDT: 1.835 },
-        defaultNetPower: 520.0, defaultNetUnit: 'EH'
-      },
-      emerald_2: {
-        name: 'Emerald II', slug: 'emerald-2', group: 'Titan & Emerald Ligleri', rangeLabel: 'Üst Lig II', minGh: 5e15, maxGh: 20e15,
-        rewards: { RST: 41.0, XRP: 0.3868, TRX: 1.5474, DOGE: 5.803, BTC: 0.00000532, ETH: 0.000194, BNB: 0.0004642, POL: 3.3656, SOL: 0.005803, LTC: 0.0096716, ALGO: 8.173, USDT: 1.5324 },
-        defaultNetPower: 680.0, defaultNetUnit: 'EH'
-      },
-      emerald_3: {
-        name: 'Emerald III', slug: 'emerald-3', group: 'Titan & Emerald Ligleri', rangeLabel: 'Üst Lig III', minGh: 20e15, maxGh: Infinity,
-        rewards: { RST: 205.0, XRP: 0.1652, TRX: 0.836, DOGE: 2.9162, BTC: 0.00000292, ETH: 0.0001166, BNB: 0.0002332, POL: 1.95, SOL: 0.0034, LTC: 0.0055, ALGO: 4.8, USDT: 0.95 },
-        defaultNetPower: 850.0, defaultNetUnit: 'EH'
-      },
-      all_coins: {
-        name: 'Tüm RollerCoin Kriptoları (14 Varlık)', slug: 'all', group: 'Genel Görünüm', rangeLabel: 'Tüm Lig Havuzu', minGh: -1, maxGh: -1,
-        rewards: { RLT: 30, RST: 150, HMT: 120, BTC: 0.00045, ETH: 0.012, BNB: 0.045, POL: 65, SOL: 0.22, TRX: 160, DOGE: 140, LTC: 0.35, XRP: 15, ALGO: 28, USDT: 30 },
-        defaultNetPower: 950, defaultNetUnit: 'PH'
-      }
+      bronze_1: { name: 'Bronze I', slug: 'bronze-1', group: 'Bronze Ligleri', rangeLabel: '0 – 5 Ph/s', rewards: { RLT: 1.807117, RST: 96.379255, BTC: 0.000005, LTC: 0.002894 }, defaultNetPower: 110, defaultNetUnit: 'PH' },
+      bronze_2: { name: 'Bronze II', slug: 'bronze-2', group: 'Bronze Ligleri', rangeLabel: '5 – 30 Ph/s', rewards: { RLT: 0.189194, RST: 28.379134, BTC: 0.000001, BNB: 0.000107, LTC: 0.001075 }, defaultNetPower: 220, defaultNetUnit: 'PH' },
+      bronze_3: { name: 'Bronze III', slug: 'bronze-3', group: 'Bronze Ligleri', rangeLabel: '30 – 100 Ph/s', rewards: { RLT: 1.574151, RST: 125.929462, BTC: 0.000007, BNB: 0.000778, POL: 5.923755, LTC: 0.004443 }, defaultNetPower: 480, defaultNetUnit: 'PH' },
+      silver_1: { name: 'Silver I', slug: 'silver-1', group: 'Silver Ligleri', rangeLabel: '100 – 200 Ph/s', rewards: { RLT: 1.264447, RST: 79.025905, XRP: 0.372386, BTC: 0.000006, BNB: 0.000209, POL: 2.085333, LTC: 0.002979, USDT: 0.1024 }, defaultNetPower: 750, defaultNetUnit: 'PH' },
+      silver_2: { name: 'Silver II', slug: 'silver-2', group: 'Silver Ligleri', rangeLabel: '200 – 500 Ph/s', rewards: { RLT: 0.519964, RST: 47.265362, XRP: 0.088534, DOGE: 4.87, BTC: 0.000003, BNB: 0.000089, POL: 0.885432, LTC: 0.001771, USDT: 0.2052 }, defaultNetPower: 1.15, defaultNetUnit: 'EH' },
+      silver_3: { name: 'Silver III', slug: 'silver-3', group: 'Silver Ligleri', rangeLabel: '500 Ph/s – 1 Eh/s', rewards: { RLT: 1.764177, RST: 132.31485, XRP: 0.330724, DOGE: 4.9605, BTC: 0.000006, ETH: 0.000207, BNB: 0.000413, POL: 2.480304, LTC: 0.006201, USDT: 0.2573 }, defaultNetPower: 1.85, defaultNetUnit: 'EH' },
+      gold_1: { name: 'Gold I', slug: 'gold-1', group: 'Gold Ligleri', rangeLabel: '1 – 2 Eh/s', rewards: { RLT: 1.994089, RST: 132.935655, XRP: 0.363712, TRX: 2.424579, DOGE: 9.795, BTC: 0.000015, ETH: 0.000351, BNB: 0.000909, POL: 4.094422, LTC: 0.006127, USDT: 0.3714 }, defaultNetPower: 2.6, defaultNetUnit: 'EH' },
+      gold_2: { name: 'Gold II', slug: 'gold-2', group: 'Gold Ligleri', rangeLabel: '2 – 5 Eh/s', rewards: { RLT: 2.203416, RST: 165.252953, HMT: 71.609606, XRP: 0.173752, TRX: 2.146165, DOGE: 8.2572, BTC: 0.000007, ETH: 0.000276, BNB: 0.000511, POL: 2.66258, SOL: 0.007893, LTC: 0.002684, USDT: 0.330455 }, defaultNetPower: 3.4, defaultNetUnit: 'EH' },
+      gold_3: { name: 'Gold III', slug: 'gold-3', group: 'Gold Ligleri', rangeLabel: '5 – 15 Eh/s', rewards: { RLT: 3.597755, RST: 224.860343, HMT: 1394.134244, XRP: 0.579108, TRX: 6.618538, DOGE: 25.0682, BTC: 0.000025, ETH: 0.000479, BNB: 0.001406, POL: 5.588471, SOL: 0.016765, LTC: 0.008352, USDT: 1.484104 }, defaultNetPower: 6.8, defaultNetUnit: 'EH' },
+      platinum_1: { name: 'Platinum I', slug: 'platinum-1', group: 'Platinum Ligleri', rangeLabel: '15 – 50 Eh/s', rewards: { RLT: 4.417818, RST: 321.293781, HMT: 3132.614654, XRP: 0.931059, TRX: 17.504569, DOGE: 24.827, BTC: 0.000032, ETH: 0.000956, BNB: 0.00175, POL: 11.141474, SOL: 0.023717, LTC: 0.015047, ALGO: 28.113239, USDT: 2.409691 }, defaultNetPower: 14.5, defaultNetUnit: 'EH' },
+      platinum_2: { name: 'Platinum II', slug: 'platinum-2', group: 'Platinum Ligleri', rangeLabel: '50 – 100 Eh/s', rewards: { RLT: 2.079749, RST: 166.381784, HMT: 2380.922841, XRP: 0.758335, TRX: 12.891142, DOGE: 19.1469, BTC: 0.000021, ETH: 0.000731, BNB: 0.001137, POL: 7.317374, SOL: 0.02781, LTC: 0.009575, ALGO: 11.646703, USDT: 1.497425 }, defaultNetPower: 22.0, defaultNetUnit: 'EH' },
+      platinum_3: { name: 'Platinum III', slug: 'platinum-3', group: 'Platinum Ligleri', rangeLabel: '100 – 200 Eh/s', rewards: { RLT: 1.48352, RST: 111.591451, HMT: 2552.803758, XRP: 0.603105, TRX: 13.410191, DOGE: 17.4708, BTC: 0.000017, ETH: 0.000715, BNB: 0.001019, POL: 6.679066, SOL: 0.035291, LTC: 0.008019, ALGO: 9.043235, USDT: 1.612735 }, defaultNetPower: 35.0, defaultNetUnit: 'EH' },
+      diamond_1: { name: 'Diamond I', slug: 'diamond-1', group: 'Diamond Ligleri', rangeLabel: '200 – 400 Eh/s', rewards: { RST: 104.712286, XRP: 1.174009, TRX: 4.790121, DOGE: 21.8184, BTC: 0.000019, ETH: 0.000725, BNB: 0.001315, POL: 13.595132, SOL: 0.010875, LTC: 0.019917, ALGO: 24.083789, USDT: 1.675426 }, defaultNetPower: 52.0, defaultNetUnit: 'EH' },
+      diamond_2: { name: 'Diamond II', slug: 'diamond-2', group: 'Diamond Ligleri', rangeLabel: '400 Eh/s – 10 Zh/s', rewards: { RST: 40.315299, XRP: 0.858247, TRX: 3.269434, DOGE: 28.8944, BTC: 0.000026, ETH: 0.000552, BNB: 0.002125, POL: 11.042982, SOL: 0.011836, LTC: 0.020634, ALGO: 31.80427, USDT: 2.687719 }, defaultNetPower: 85.0, defaultNetUnit: 'EH' },
+      diamond_3: { name: 'Diamond III', slug: 'diamond-3', group: 'Diamond Ligleri', rangeLabel: '10 – 50 Zh/s', rewards: { RST: 34.289117, XRP: 0.708437, TRX: 2.904668, DOGE: 23.8275, BTC: 0.000021, ETH: 0.000465, BNB: 0.001729, POL: 9.120475, SOL: 0.009851, LTC: 0.017272, ALGO: 26.027013, USDT: 2.026206 }, defaultNetPower: 130.0, defaultNetUnit: 'EH' },
+      titan_1: { name: 'Titan I', slug: 'titan-1', group: 'Titan & Emerald Ligleri', rangeLabel: '50 – 150 Zh/s', rewards: { RST: 37.46125, XRP: 0.78358, TRX: 3.202283, DOGE: 26.0611, BTC: 0.000023, ETH: 0.000528, BNB: 0.001908, POL: 10.441521, SOL: 0.011242, LTC: 0.018873, ALGO: 29.032556, USDT: 1.3886 }, defaultNetPower: 190.0, defaultNetUnit: 'EH' },
+      titan_2: { name: 'Titan II', slug: 'titan-2', group: 'Titan & Emerald Ligleri', rangeLabel: '150 – 400 Zh/s', rewards: { RST: 34.341795, XRP: 0.641846, TRX: 2.602143, DOGE: 21.6839, BTC: 0.000017, ETH: 0.000434, BNB: 0.001561, POL: 8.500178, SOL: 0.009194, LTC: 0.015265, ALGO: 23.270678, USDT: 1.161 }, defaultNetPower: 260.0, defaultNetUnit: 'EH' },
+      titan_3: { name: 'Titan III', slug: 'titan-3', group: 'Titan & Emerald Ligleri', rangeLabel: '400 Zh/s – 1 Yh/s', rewards: { RST: 58.29121, XRP: 1.277949, TRX: 5.308089, DOGE: 43.448, BTC: 0.000039, ETH: 0.000845, BNB: 0.003146, POL: 17.418455, SOL: 0.018677, LTC: 0.031455, ALGO: 47.928277, USDT: 2.5519 }, defaultNetPower: 380.0, defaultNetUnit: 'EH' },
+      emerald_1: { name: 'Emerald I', slug: 'emerald-1', group: 'Titan & Emerald Ligleri', rangeLabel: '1+ Yh/s', rewards: { RST: 254.8733, XRP: 0.4644, TRX: 1.7414, DOGE: 6.7718, BTC: 0.00000648, ETH: 0.0001934, BNB: 0.000387, POL: 3.8696, SOL: 0.0065782, LTC: 0.009674, ALGO: 9.7872, USDT: 1.835 }, defaultNetPower: 520.0, defaultNetUnit: 'EH' },
+      emerald_2: { name: 'Emerald II', slug: 'emerald-2', group: 'Titan & Emerald Ligleri', rangeLabel: 'Üst Lig II', rewards: { RST: 41.0, XRP: 0.3868, TRX: 1.5474, DOGE: 5.803, BTC: 0.00000532, ETH: 0.000194, BNB: 0.0004642, POL: 3.3656, SOL: 0.005803, LTC: 0.0096716, ALGO: 8.173, USDT: 1.5324 }, defaultNetPower: 680.0, defaultNetUnit: 'EH' },
+      emerald_3: { name: 'Emerald III', slug: 'emerald-3', group: 'Titan & Emerald Ligleri', rangeLabel: 'Üst Lig III', rewards: { RST: 205.0, XRP: 0.1652, TRX: 0.836, DOGE: 2.9162, BTC: 0.00000292, ETH: 0.0001166, BNB: 0.0002332, POL: 1.95, SOL: 0.0034, LTC: 0.0055, ALGO: 4.8, USDT: 0.95 }, defaultNetPower: 850.0, defaultNetUnit: 'EH' },
+      all_coins: { name: 'Tüm Kriptolar (14)', slug: 'all', group: 'Genel Görünüm', rangeLabel: 'Tüm Havuz', rewards: { RLT: 30, RST: 150, HMT: 120, BTC: 0.00045, ETH: 0.012, BNB: 0.045, POL: 65, SOL: 0.22, TRX: 160, DOGE: 140, LTC: 0.35, XRP: 15, ALGO: 28, USDT: 30 }, defaultNetPower: 950, defaultNetUnit: 'PH' }
     };
 
     let deletedCoinsMap = JSON.parse(localStorage.getItem('rc_deleted_coins_v1')) || {};
+    let historyList = JSON.parse(localStorage.getItem('rc_history_list_v1')) || [];
+    let activeCurrency = localStorage.getItem('rc_currency') || 'TRY';
+    let activeLeague = localStorage.getItem('rc_active_league') || 'bronze_2';
+    if (!leaguesData[activeLeague]) activeLeague = 'bronze_2';
+
+    let leagueCoinsMap = JSON.parse(localStorage.getItem('rc_league_coins_v1')) || {};
+    let coinImages = JSON.parse(localStorage.getItem('rc_coin_images')) || {};
+    let sortMode = localStorage.getItem('rc_sort_mode') || 'profit_desc';
+    let searchQuery = '';
+    let livePrices = {};
+    let lastBestSnapshot = null;
+
+    let pendingDeleteIndex = null;
+    let pendingEditIndex = null;
+    let autoSyncEnabled = localStorage.getItem('rc_auto_sync') !== 'false';
+    let customRewardsEndpoint = localStorage.getItem('rc_custom_rewards_url') || '';
+    let autoSyncInterval = null;
+    let refreshCooldownTimer = null;
+    let refreshCooldownRemaining = 0;
 
     function getDeletedSetForLeague(leagueKey = activeLeague) {
       const list = Array.isArray(deletedCoinsMap[leagueKey]) ? deletedCoinsMap[leagueKey] : [];
@@ -1959,11 +1342,6 @@
       localStorage.setItem('rc_deleted_coins_v1', JSON.stringify(deletedCoinsMap));
     }
 
-    function clearDeletedCoinsForLeague(leagueKey = activeLeague) {
-      delete deletedCoinsMap[leagueKey];
-      localStorage.setItem('rc_deleted_coins_v1', JSON.stringify(deletedCoinsMap));
-    }
-
     function buildDefaultCoinsForLeague(leagueKey) {
       const league = leaguesData[leagueKey] || leaguesData.bronze_2;
       const deletedSet = getDeletedSetForLeague(leagueKey);
@@ -1983,13 +1361,6 @@
         });
     }
 
-    let activeCurrency = localStorage.getItem('rc_currency') || 'TRY';
-    if (activeCurrency !== 'TRY' && activeCurrency !== 'USD') activeCurrency = 'TRY';
-
-    let activeLeague = localStorage.getItem('rc_active_league') || 'bronze_2';
-    if (!leaguesData[activeLeague]) activeLeague = 'bronze_2';
-
-    let leagueCoinsMap = JSON.parse(localStorage.getItem('rc_league_coins_v1')) || {};
     if (!leagueCoinsMap[activeLeague]) {
       leagueCoinsMap[activeLeague] = buildDefaultCoinsForLeague(activeLeague);
     }
@@ -1997,56 +1368,154 @@
       .filter(c => !getDeletedSetForLeague(activeLeague).has(String(c.symbol).toUpperCase()))
       .map(c => ({ ...c, netUnit: c.netUnit || 'PH' }));
 
-    let coinImages = JSON.parse(localStorage.getItem('rc_coin_images')) || {};
-    let sortMode = localStorage.getItem('rc_sort_mode') || 'profit_desc';
-    let searchQuery = '';
-    let livePrices = {};
-    let pendingDeleteIndex = null;
-    let pendingEditIndex = null;
-
-    let autoSyncEnabled = localStorage.getItem('rc_auto_sync') !== 'false';
-    let customRewardsEndpoint = localStorage.getItem('rc_custom_rewards_url') || '';
-    let autoSyncInterval = null;
-
-    let refreshCooldownTimer = null;
-    let refreshCooldownRemaining = 0;
-
-    function updateLiveClock() {
-      const now = new Date();
-      const pad = (n) => String(n).padStart(2, '0');
-      const hh = pad(now.getHours());
-      const mm = pad(now.getMinutes());
-      const ss = pad(now.getSeconds());
-
-      const timeEl = document.getElementById('liveClockTime');
-      const dateEl = document.getElementById('liveClockDate');
-      const handEl = document.getElementById('clockSecondHand');
-
-      if (timeEl) {
-        timeEl.innerHTML = `${hh}:${mm}:<span class="clock-sec-pulse" id="liveClockSec">${ss}</span>`;
-      }
-      if (dateEl) {
-        dateEl.textContent = now.toLocaleDateString('tr-TR', {
-          day: '2-digit',
-          month: 'short',
-          year: 'numeric',
-          weekday: 'short'
-        });
-      }
-      if (handEl) {
-        const deg = now.getSeconds() * 6;
-        handEl.style.transform = `translateX(-50%) rotate(${deg}deg)`;
-      }
+    /* GÖRÜNÜM GEÇİŞİ */
+    function switchView(viewName) {
+      document.getElementById('viewCalculator').classList.toggle('active', viewName === 'calculator');
+      document.getElementById('viewHistory').classList.toggle('active', viewName === 'history');
+      document.getElementById('navCalc').classList.toggle('active', viewName === 'calculator');
+      document.getElementById('navHistory').classList.toggle('active', viewName === 'history');
+      if (viewName === 'history') renderHistoryList();
     }
 
+    /* SAAT */
+    function updateLiveClock() {
+      const now = new Date();
+      const timeEl = document.getElementById('liveClockTime');
+      const dateEl = document.getElementById('liveClockDate');
+      if (timeEl) timeEl.textContent = now.toLocaleTimeString('tr-TR');
+      if (dateEl) dateEl.textContent = now.toLocaleDateString('tr-TR', { day: '2-digit', month: 'short', year: 'numeric', weekday: 'short' });
+    }
     updateLiveClock();
     setInterval(updateLiveClock, 1000);
 
-    function updateSearchQuery(val) {
-      searchQuery = String(val || '').trim().toUpperCase();
-      renderTable();
+    /* GEÇMİŞ LİSTESİ FONKSİYONLARI */
+    function saveHistoryToStorage() {
+      localStorage.setItem('rc_history_list_v1', JSON.stringify(historyList));
+      updateHistoryBadges();
     }
 
+    function updateHistoryBadges() {
+      const count = historyList.length;
+      const navBadge = document.getElementById('navHistoryCount');
+      const totalBadge = document.getElementById('historyTotalBadge');
+      if (navBadge) navBadge.textContent = count;
+      if (totalBadge) totalBadge.textContent = `${count} Kayıt`;
+    }
+
+    function saveCurrentToHistory() {
+      const league = leaguesData[activeLeague] || leaguesData.bronze_2;
+      const powerVal = parseFloat(document.getElementById('userPower').value) || 0;
+      const powerUnit = document.getElementById('userUnit').value;
+      const usdTry = parseFloat(document.getElementById('usdTryRate').value) || 34.5;
+
+      const entry = {
+        id: Date.now(),
+        createdAt: new Date().toLocaleString('tr-TR'),
+        leagueKey: activeLeague,
+        leagueName: league.name,
+        power: powerVal,
+        unit: powerUnit,
+        usdTry,
+        bestSymbol: lastBestSnapshot ? lastBestSnapshot.symbol : '-',
+        dailyTry: lastBestSnapshot ? lastBestSnapshot.dailyTry : 0,
+        dailyUsd: lastBestSnapshot ? lastBestSnapshot.dailyUsd : 0,
+        monthlyTry: lastBestSnapshot ? lastBestSnapshot.monthlyTry : 0,
+        monthlyUsd: lastBestSnapshot ? lastBestSnapshot.monthlyUsd : 0
+      };
+
+      historyList.unshift(entry);
+      if (historyList.length > 100) historyList = historyList.slice(0, 100);
+      saveHistoryToStorage();
+      renderHistoryList();
+      document.getElementById('statusText').textContent = `📌 "${league.name} · ${powerVal} ${unitLabels[powerUnit]}" geçmişe kaydedildi`;
+    }
+
+    function restoreFromHistory(id) {
+      const item = historyList.find(h => h.id === id);
+      if (!item) return;
+
+      document.getElementById('userPower').value = item.power;
+      document.getElementById('userUnit').value = item.unit;
+      document.getElementById('usdTryRate').value = item.usdTry;
+      saveUserSettings();
+
+      if (leaguesData[item.leagueKey]) {
+        changeLeague(item.leagueKey);
+      } else {
+        renderTable();
+      }
+
+      switchView('calculator');
+      document.getElementById('statusText').textContent = `♻️ Geçmiş kaydı geri yüklendi (${item.leagueName} · ${item.power} ${unitLabels[item.unit]})`;
+    }
+
+    function deleteHistoryItem(id) {
+      historyList = historyList.filter(h => h.id !== id);
+      saveHistoryToStorage();
+      renderHistoryList();
+    }
+
+    function clearAllHistory() {
+      if (historyList.length === 0) return;
+      if (!confirm('Tüm hesaplama geçmişi silinsin mi?')) return;
+      historyList = [];
+      saveHistoryToStorage();
+      renderHistoryList();
+      document.getElementById('statusText').textContent = '🗑️ Geçmiş listesi temizlendi';
+    }
+
+    function renderHistoryList() {
+      const container = document.getElementById('historyListContainer');
+      if (!container) return;
+
+      const q = (document.getElementById('historySearchInput')?.value || '').trim().toLowerCase();
+      const filtered = q
+        ? historyList.filter(h =>
+            h.leagueName.toLowerCase().includes(q) ||
+            h.bestSymbol.toLowerCase().includes(q) ||
+            h.createdAt.toLowerCase().includes(q)
+          )
+        : historyList;
+
+      updateHistoryBadges();
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">Henüz kayıtlı geçmiş bulunmuyor. Üst bardaki <strong>"📌 Geçmişe Kaydet"</strong> butonunu kullanarak anlık hesaplamalarınızı saklayabilirsiniz.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => `
+        <div class="history-card">
+          <div>
+            <div class="history-title">
+              <span>${item.leagueName}</span>
+              <span class="tag-pill">${item.power} ${unitLabels[item.unit] || item.unit}</span>
+              <span class="best-pill">En Kârlı: ${item.bestSymbol}</span>
+            </div>
+            <div class="history-meta">🕒 ${item.createdAt} · Kur: ₺${formatTRY(item.usdTry)}</div>
+          </div>
+
+          <div>
+            <div class="history-stat-label">Günlük Tahmin</div>
+            <div class="history-stat-val">₺${formatTRY(item.dailyTry)}</div>
+            <div class="history-stat-sub">$${formatUSD(item.dailyUsd)}</div>
+          </div>
+
+          <div>
+            <div class="history-stat-label">Aylık Tahmin</div>
+            <div class="history-stat-val">₺${formatTRY(item.monthlyTry)}</div>
+            <div class="history-stat-sub">$${formatUSD(item.monthlyUsd)}</div>
+          </div>
+
+          <div class="action-group">
+            <button type="button" class="btn btn-cyan btn-sm" onclick="restoreFromHistory(${item.id})">Geri Yükle</button>
+            <button type="button" class="btn btn-danger btn-sm" onclick="deleteHistoryItem(${item.id})">Sil</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* YEDEKLEME */
     function exportBackupJson() {
       saveCoins();
       const payload = {
@@ -2060,16 +1529,17 @@
         autoSyncEnabled,
         customRewardsEndpoint,
         leagueCoinsMap,
-        deletedCoinsMap
+        deletedCoinsMap,
+        historyList
       };
       const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `rollercoin-hesaplayici-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `rollercoin-studio-yedek-${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      document.getElementById('statusText').innerText = '💾 Yedek dosyası indirildi';
+      document.getElementById('statusText').textContent = '💾 Yedek dosyası indirildi';
     }
 
     function importBackupJson(event) {
@@ -2079,41 +1549,14 @@
       reader.onload = () => {
         try {
           const data = JSON.parse(reader.result);
-          if (!data || typeof data !== 'object') throw new Error('Geçersiz format');
-
-          if (data.activeCurrency === 'TRY' || data.activeCurrency === 'USD') {
-            activeCurrency = data.activeCurrency;
-            localStorage.setItem('rc_currency', activeCurrency);
-          }
-          if (data.activeLeague && leaguesData[data.activeLeague]) {
-            activeLeague = data.activeLeague;
-            localStorage.setItem('rc_active_league', activeLeague);
-          }
-          if (data.userPower !== undefined) {
-            document.getElementById('userPower').value = data.userPower;
-            localStorage.setItem('rc_user_power', data.userPower);
-          }
-          if (data.userUnit && unitMultipliers[data.userUnit]) {
-            document.getElementById('userUnit').value = data.userUnit;
-            localStorage.setItem('rc_user_unit', data.userUnit);
-          }
-          if (data.usdTryRate !== undefined) {
-            document.getElementById('usdTryRate').value = data.usdTryRate;
-          }
-          if (data.leagueCoinsMap && typeof data.leagueCoinsMap === 'object') {
-            leagueCoinsMap = data.leagueCoinsMap;
-            localStorage.setItem('rc_league_coins_v1', JSON.stringify(leagueCoinsMap));
-          }
-          if (data.deletedCoinsMap && typeof data.deletedCoinsMap === 'object') {
-            deletedCoinsMap = data.deletedCoinsMap;
-            localStorage.setItem('rc_deleted_coins_v1', JSON.stringify(deletedCoinsMap));
-          }
-          if (typeof data.autoSyncEnabled === 'boolean') {
-            toggleAutoSync(data.autoSyncEnabled);
-          }
-          if (typeof data.customRewardsEndpoint === 'string') {
-            saveCustomEndpoint(data.customRewardsEndpoint);
-          }
+          if (data.activeCurrency) { activeCurrency = data.activeCurrency; localStorage.setItem('rc_currency', activeCurrency); }
+          if (data.activeLeague && leaguesData[data.activeLeague]) { activeLeague = data.activeLeague; localStorage.setItem('rc_active_league', activeLeague); }
+          if (data.userPower !== undefined) { document.getElementById('userPower').value = data.userPower; localStorage.setItem('rc_user_power', data.userPower); }
+          if (data.userUnit) { document.getElementById('userUnit').value = data.userUnit; localStorage.setItem('rc_user_unit', data.userUnit); }
+          if (data.usdTryRate !== undefined) document.getElementById('usdTryRate').value = data.usdTryRate;
+          if (data.leagueCoinsMap) { leagueCoinsMap = data.leagueCoinsMap; localStorage.setItem('rc_league_coins_v1', JSON.stringify(leagueCoinsMap)); }
+          if (data.deletedCoinsMap) { deletedCoinsMap = data.deletedCoinsMap; localStorage.setItem('rc_deleted_coins_v1', JSON.stringify(deletedCoinsMap)); }
+          if (Array.isArray(data.historyList)) { historyList = data.historyList; saveHistoryToStorage(); }
 
           coins = (leagueCoinsMap[activeLeague] || buildDefaultCoinsForLeague(activeLeague))
             .filter(c => !getDeletedSetForLeague(activeLeague).has(String(c.symbol).toUpperCase()))
@@ -2122,541 +1565,85 @@
           syncCurrencyUI();
           populateLeagueSelects();
           renderTable();
-          document.getElementById('statusText').innerText = '📂 Yedek başarıyla geri yüklendi';
-        } catch (err) {
-          alert('Yedek dosyası okunamadı. Lütfen geçerli bir JSON yedeği seçin.');
+          renderHistoryList();
+          document.getElementById('statusText').textContent = '📂 Yedek başarıyla geri yüklendi';
+        } catch {
+          alert('Geçersiz JSON yedek dosyası.');
         }
         event.target.value = '';
       };
       reader.readAsText(file);
     }
 
-    function changeCurrency(newCurrency) {
-      if (newCurrency !== 'TRY' && newCurrency !== 'USD') return;
-      activeCurrency = newCurrency;
+    /* AYARLAR & LİG */
+    function formatTRY(v, min = 2, max = 2) {
+      return new Intl.NumberFormat('tr-TR', { minimumFractionDigits: min, maximumFractionDigits: max }).format(v);
+    }
+    function formatUSD(v, min = 2, max = 2) {
+      return new Intl.NumberFormat('en-US', { minimumFractionDigits: min, maximumFractionDigits: max }).format(v);
+    }
+
+    function changeCurrency(c) {
+      activeCurrency = c === 'USD' ? 'USD' : 'TRY';
       localStorage.setItem('rc_currency', activeCurrency);
       syncCurrencyUI();
       renderTable();
     }
 
     function syncCurrencyUI() {
-      const sel = document.getElementById('currencySelect');
-      if (sel) sel.value = activeCurrency;
-
-      const thPrice = document.getElementById('thPrice');
-      const thDaily = document.getElementById('thDaily');
-      const thMonthly = document.getElementById('thMonthly');
-      const arrowDaily = document.getElementById('sortArrowDaily');
-      const arrowMonthly = document.getElementById('sortArrowMonthly');
-
-      const dArrow = arrowDaily ? arrowDaily.textContent : '↓';
-      const mArrow = arrowMonthly ? arrowMonthly.textContent : '↓';
-
+      document.getElementById('currencySelect').value = activeCurrency;
+      const dArrow = document.getElementById('sortArrowDaily')?.textContent || '↓';
+      const mArrow = document.getElementById('sortArrowMonthly')?.textContent || '↓';
       if (activeCurrency === 'TRY') {
-        if (thPrice) thPrice.innerHTML = 'Anlık Kur (₺ / $)';
-        if (thDaily) thDaily.innerHTML = `Günlük (₺ / $) <span id="sortArrowDaily">${dArrow}</span>`;
-        if (thMonthly) thMonthly.innerHTML = `Aylık (₺ / $) <span id="sortArrowMonthly">${mArrow}</span>`;
+        document.getElementById('thPrice').innerHTML = 'Anlık Kur (₺ / $)';
+        document.getElementById('thDaily').innerHTML = `Günlük (₺ / $) <span id="sortArrowDaily">${dArrow}</span>`;
+        document.getElementById('thMonthly').innerHTML = `Aylık (₺ / $) <span id="sortArrowMonthly">${mArrow}</span>`;
       } else {
-        if (thPrice) thPrice.innerHTML = 'Anlık Kur ($ / ₺)';
-        if (thDaily) thDaily.innerHTML = `Günlük ($ / ₺) <span id="sortArrowDaily">${dArrow}</span>`;
-        if (thMonthly) thMonthly.innerHTML = `Aylık ($ / ₺) <span id="sortArrowMonthly">${mArrow}</span>`;
+        document.getElementById('thPrice').innerHTML = 'Anlık Kur ($ / ₺)';
+        document.getElementById('thDaily').innerHTML = `Günlük ($ / ₺) <span id="sortArrowDaily">${dArrow}</span>`;
+        document.getElementById('thMonthly').innerHTML = `Aylık ($ / ₺) <span id="sortArrowMonthly">${mArrow}</span>`;
       }
-    }
-
-    function saveCustomEndpoint(val) {
-      customRewardsEndpoint = val.trim();
-      localStorage.setItem('rc_custom_rewards_url', customRewardsEndpoint);
-    }
-
-    function toggleAutoSync(enabled) {
-      autoSyncEnabled = enabled;
-      localStorage.setItem('rc_auto_sync', enabled ? 'true' : 'false');
-      const toggle = document.getElementById('autoSyncToggle');
-      const status = document.getElementById('autoSyncStatus');
-      if (toggle) toggle.checked = enabled;
-      if (status) status.innerText = enabled ? 'Her 5 dk otomatik çekilir' : 'Otomatik çekme kapalı';
-      setupAutoSyncTimer();
-    }
-
-    function setupAutoSyncTimer() {
-      if (autoSyncInterval) {
-        clearInterval(autoSyncInterval);
-        autoSyncInterval = null;
-      }
-      if (autoSyncEnabled) {
-        autoSyncInterval = setInterval(() => {
-          fetchBlockRewards(true);
-          fetchPrices(true);
-        }, 5 * 60 * 1000);
-      }
-    }
-
-    function openRewardsFetchModal() {
-      const league = leaguesData[activeLeague] || leaguesData.bronze_2;
-      document.getElementById('rewardsModalLeagueName').innerText = league.name;
-      document.getElementById('rewardsModalLeagueBadge').innerText = league.name;
-      document.getElementById('rewardsModalAutoState').innerText = autoSyncEnabled ? 'Aktif (5 dk)' : 'Kapalı';
-      document.getElementById('customRewardsEndpoint').value = customRewardsEndpoint;
-      document.getElementById('rewardsFetchModal').classList.add('active');
-    }
-
-    function closeRewardsFetchModal() {
-      document.getElementById('rewardsFetchModal').classList.remove('active');
-    }
-
-    function confirmFetchBlockRewards() {
-      closeRewardsFetchModal();
-      fetchBlockRewards(false);
-    }
-
-    async function fetchBlockRewards(isSilent = false) {
-      const statusEl = document.getElementById('statusText');
-      const league = leaguesData[activeLeague] || leaguesData.bronze_2;
-      const deletedSet = getDeletedSetForLeague(activeLeague);
-
-      coins = coins.filter(c => !deletedSet.has(String(c.symbol).toUpperCase()));
-
-      if (!isSilent) {
-        statusEl.innerText = `📡 ${league.name} ligi için blok ödülleri çekiliyor...`;
-      }
-
-      const candidateUrls = [];
-      if (customRewardsEndpoint) {
-        candidateUrls.push(customRewardsEndpoint);
-      }
-      candidateUrls.push(`https://api.allorigins.win/raw?url=${encodeURIComponent('https://rollercoin.com/api/wallet/get-blocks-rewards?league=' + league.slug)}`);
-
-      let fetchedRemote = false;
-
-      for (const url of candidateUrls) {
-        try {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 4500);
-          const response = await fetch(url, { signal: controller.signal });
-          clearTimeout(timeoutId);
-
-          if (!response.ok) continue;
-          const payload = await response.json();
-
-          const list = Array.isArray(payload) ? payload : (payload.data || payload.rewards || payload.coins);
-          if (Array.isArray(list) && list.length > 0) {
-            list.forEach(item => {
-              const sym = (item.symbol || item.currency || item.coin || '').toUpperCase();
-              if (!sym || deletedSet.has(sym)) return;
-              const rewardVal = parseFloat(item.blockReward || item.block_reward || item.reward);
-              const netVal = parseFloat(item.netPower || item.network_power || item.power);
-              const unitVal = (item.netUnit || item.unit || '').toUpperCase();
-
-              const existing = coins.find(c => c.symbol === sym);
-              if (existing && !isNaN(rewardVal) && rewardVal > 0) {
-                existing.blockReward = rewardVal;
-                if (!isNaN(netVal) && netVal > 0) existing.netPower = netVal;
-                if (unitLabels[unitVal]) existing.netUnit = unitVal;
-              }
-            });
-            fetchedRemote = true;
-            break;
-          }
-        } catch (err) {
-          // Sonraki kaynağa geç
-        }
-      }
-
-      if (!fetchedRemote) {
-        Object.entries(league.rewards).forEach(([symbol, officialReward]) => {
-          const upperSym = symbol.toUpperCase();
-          if (deletedSet.has(upperSym)) return;
-
-          const existing = coins.find(c => c.symbol === upperSym);
-          if (existing) {
-            existing.blockReward = officialReward;
-          } else {
-            const meta = coinCatalog[upperSym] || { apiId: '', manualPrice: 0 };
-            coins.push({
-              symbol: upperSym,
-              apiId: meta.apiId,
-              manualPrice: meta.manualPrice,
-              netPower: league.defaultNetPower,
-              netUnit: league.defaultNetUnit,
-              blockReward: officialReward,
-              blockTime: 600
-            });
-          }
-        });
-      }
-
-      saveCoins();
-      renderTable();
-
-      const now = new Date().toLocaleTimeString('tr-TR');
-      statusEl.innerText = fetchedRemote
-        ? `✅ Canlı API blok ödülleri güncellendi (${now})`
-        : `✅ ${league.name} ligi blok ödülleri senkronize edildi (${now})`;
     }
 
     function populateLeagueSelects() {
       const sel = document.getElementById('leagueSelect');
-      if (!sel) return;
       const groups = {};
       Object.entries(leaguesData).forEach(([key, lg]) => {
         if (!groups[lg.group]) groups[lg.group] = [];
         groups[lg.group].push({ key, ...lg });
       });
-
-      sel.innerHTML = Object.entries(groups).map(([groupName, items]) => {
-        const opts = items.map(item =>
-          `<option value="${item.key}" ${item.key === activeLeague ? 'selected' : ''}>${item.name} (${Object.keys(item.rewards).length} Coin)</option>`
-        ).join('');
-        return `<optgroup label="${groupName}">${opts}</optgroup>`;
-      }).join('');
-
+      sel.innerHTML = Object.entries(groups).map(([g, items]) =>
+        `<optgroup label="${g}">${items.map(i => `<option value="${i.key}" ${i.key === activeLeague ? 'selected' : ''}>${i.name} (${Object.keys(i.rewards).length} Coin)</option>`).join('')}</optgroup>`
+      ).join('');
       updateLeagueLabelsUI();
     }
 
     function updateLeagueLabelsUI() {
       const league = leaguesData[activeLeague] || leaguesData.bronze_2;
-      const sel = document.getElementById('leagueSelect');
-      if (sel) sel.value = activeLeague;
-
-      const rangeEl = document.getElementById('leagueRange');
-      if (rangeEl) rangeEl.innerText = `Güç Aralığı: ${league.rangeLabel}`;
-
-      const kpiLeague = document.getElementById('kpiActiveLeague');
-      const tableBadge = document.getElementById('tableLeagueBadge');
-      if (kpiLeague) kpiLeague.innerText = `Lig: ${league.name}`;
-      if (tableBadge) tableBadge.innerText = `${league.name} • ${league.rangeLabel}`;
+      document.getElementById('leagueSelect').value = activeLeague;
+      document.getElementById('kpiActiveLeague').textContent = `Lig: ${league.name}`;
+      document.getElementById('tableLeagueBadge').textContent = `${league.name} • ${league.rangeLabel}`;
     }
 
-    function changeLeague(newLeagueKey) {
-      if (!leaguesData[newLeagueKey]) return;
-      activeLeague = newLeagueKey;
+    function changeLeague(newKey) {
+      if (!leaguesData[newKey]) return;
+      activeLeague = newKey;
       localStorage.setItem('rc_active_league', activeLeague);
-
       if (!leagueCoinsMap[activeLeague]) {
         leagueCoinsMap[activeLeague] = buildDefaultCoinsForLeague(activeLeague);
         saveCoins();
       }
-      const deletedSet = getDeletedSetForLeague(activeLeague);
-      coins = leagueCoinsMap[activeLeague]
-        .filter(c => !deletedSet.has(String(c.symbol).toUpperCase()))
-        .map(c => ({ ...c, netUnit: c.netUnit || 'PH' }));
+      const del = getDeletedSetForLeague(activeLeague);
+      coins = leagueCoinsMap[activeLeague].filter(c => !del.has(String(c.symbol).toUpperCase())).map(c => ({ ...c, netUnit: c.netUnit || 'PH' }));
       updateLeagueLabelsUI();
-
-      if (autoSyncEnabled) {
-        fetchBlockRewards(true);
-      }
-
-      const missingIds = coins
-        .map(c => c.apiId)
-        .filter(id => id && (!livePrices[id] || !coinImages[id]));
-      if (missingIds.length > 0) {
-        fetchPrices();
-      } else {
-        renderTable();
-      }
-    }
-
-    function autoDetectLeague() {
-      const userPowerRaw = parseFloat(document.getElementById('userPower').value) || 0;
-      const userUnit = document.getElementById('userUnit').value;
-      const userPowerInGh = userPowerRaw * (unitMultipliers[userUnit] || 1);
-
-      let matchedKey = 'bronze_1';
-      for (const [key, lg] of Object.entries(leaguesData)) {
-        if (lg.minGh < 0) continue;
-        if (userPowerInGh >= lg.minGh && userPowerInGh < lg.maxGh) {
-          matchedKey = key;
-          break;
-        }
-      }
-      changeLeague(matchedKey);
-    }
-
-    function startRefreshCooldown(seconds = 30) {
-      if (refreshCooldownTimer) {
-        clearInterval(refreshCooldownTimer);
-      }
-      refreshCooldownRemaining = seconds;
-      updateRefreshButtonsUI();
-
-      refreshCooldownTimer = setInterval(() => {
-        refreshCooldownRemaining--;
-        if (refreshCooldownRemaining <= 0) {
-          clearInterval(refreshCooldownTimer);
-          refreshCooldownTimer = null;
-          refreshCooldownRemaining = 0;
-        }
-        updateRefreshButtonsUI();
-      }, 1000);
-    }
-
-    function updateRefreshButtonsUI() {
-      const btn = document.getElementById('topbarRefreshBtn');
-      const icon = document.getElementById('topbarRefreshIcon');
-      const label = document.getElementById('topbarRefreshLabel');
-
-      const mBtn = document.getElementById('mobileRefreshBtn');
-      const mIcon = document.getElementById('mobileRefreshIcon');
-      const mLabel = document.getElementById('mobileRefreshLabel');
-
-      if (refreshCooldownRemaining > 0) {
-        if (btn) btn.disabled = true;
-        if (icon) icon.innerText = '⏳';
-        if (label) label.innerText = `${refreshCooldownRemaining}s`;
-
-        if (mBtn) mBtn.disabled = true;
-        if (mIcon) mIcon.innerText = '⏳';
-        if (mLabel) mLabel.innerText = `${refreshCooldownRemaining}s`;
-      } else {
-        if (btn) btn.disabled = false;
-        if (icon) icon.innerText = '🔄';
-        if (label) label.innerText = 'Kurlar';
-
-        if (mBtn) mBtn.disabled = false;
-        if (mIcon) mIcon.innerText = '🔄';
-        if (mLabel) mLabel.innerText = 'Kurlar';
-      }
-    }
-
-    function openRefreshConfirmModal() {
-      if (refreshCooldownRemaining > 0) return;
-      const currentRate = parseFloat(document.getElementById('usdTryRate').value) || 34.5;
-      document.getElementById('refreshPreviewRate').innerText = `₺${formatTRY(currentRate)}`;
-      document.getElementById('refreshConfirmModal').classList.add('active');
-    }
-
-    function closeRefreshConfirmModal() {
-      document.getElementById('refreshConfirmModal').classList.remove('active');
-    }
-
-    function confirmRefreshPrices() {
-      closeRefreshConfirmModal();
-      if (refreshCooldownRemaining > 0) return;
-      startRefreshCooldown(30);
-      fetchPrices();
-    }
-
-    function syncPowerInput(val) {
-      document.getElementById('userPower').value = val;
-      saveUserSettings();
+      if (autoSyncEnabled) fetchBlockRewards(true);
       renderTable();
     }
 
-    function syncUnitSelect(val) {
-      document.getElementById('userUnit').value = val;
-      saveUserSettings();
-      renderTable();
-    }
-
-    function syncRateInput(val) {
-      document.getElementById('usdTryRate').value = val;
-      renderTable();
-    }
-
-    function changeSortMode(mode) {
-      sortMode = mode;
-      localStorage.setItem('rc_sort_mode', sortMode);
-      updateSortIndicators();
-      renderTable();
-    }
-
-    function toggleProfitSort() {
-      const nextMode = sortMode === 'profit_desc' ? 'profit_asc' : 'profit_desc';
-      document.getElementById('sortSelect').value = nextMode;
-      changeSortMode(nextMode);
-    }
-
-    function updateSortIndicators() {
-      const arrowDaily = document.getElementById('sortArrowDaily');
-      const arrowMonthly = document.getElementById('sortArrowMonthly');
-      if (!arrowDaily || !arrowMonthly) return;
-
-      if (sortMode === 'profit_desc') {
-        arrowDaily.innerText = '↓';
-        arrowMonthly.innerText = '↓';
-      } else if (sortMode === 'profit_asc') {
-        arrowDaily.innerText = '↑';
-        arrowMonthly.innerText = '↑';
-      } else {
-        arrowDaily.innerText = '↕';
-        arrowMonthly.innerText = '↕';
-      }
-    }
-
-    function openAddModal() {
-      document.getElementById('addCoinModal').classList.add('active');
-      setTimeout(() => document.getElementById('newSymbol').focus(), 100);
-    }
-
-    function closeAddModal() {
-      document.getElementById('addCoinModal').classList.remove('active');
-    }
-
-    function openEditModal(index, focusField = 'editNetPower') {
-      const coin = coins[index];
-      if (!coin) return;
-      pendingEditIndex = index;
-
-      document.getElementById('editModalTitle').innerText = coin.symbol;
-      document.getElementById('editSymbol').value = coin.symbol;
-      document.getElementById('editApiId').value = coin.apiId || '';
-      document.getElementById('editNetPower').value = coin.netPower;
-      document.getElementById('editNetUnit').value = coin.netUnit || 'PH';
-      document.getElementById('editBlockReward').value = coin.blockReward;
-      document.getElementById('editBlockTime').value = coin.blockTime || 600;
-      document.getElementById('editManualPrice').value = coin.manualPrice || '';
-
-      document.getElementById('editCoinModal').classList.add('active');
-      setTimeout(() => {
-        const targetInput = document.getElementById(focusField);
-        if (targetInput) {
-          targetInput.focus();
-          if (targetInput.select) targetInput.select();
-        }
-      }, 100);
-    }
-
-    function closeEditModal() {
-      pendingEditIndex = null;
-      document.getElementById('editCoinModal').classList.remove('active');
-    }
-
-    function saveEditedCoin() {
-      if (pendingEditIndex === null || !coins[pendingEditIndex]) return;
-
-      const symbol = document.getElementById('editSymbol').value.trim().toUpperCase();
-      const apiId = document.getElementById('editApiId').value.trim().toLowerCase();
-      const netPower = parseFloat(document.getElementById('editNetPower').value);
-      const netUnit = document.getElementById('editNetUnit').value;
-      const blockReward = parseFloat(document.getElementById('editBlockReward').value);
-      const blockTime = parseFloat(document.getElementById('editBlockTime').value) || 600;
-      const manualPrice = parseFloat(document.getElementById('editManualPrice').value) || 0;
-
-      if (!symbol || isNaN(netPower) || netPower <= 0 || isNaN(blockReward) || blockReward <= 0) {
-        alert('Lütfen Coin Sembolü, Ağ Gücü ve Blok Ödülü alanlarını geçerli pozitif sayılarla doldurun.');
-        return;
-      }
-
-      unmarkCoinAsDeleted(symbol, activeLeague);
-      const oldApiId = coins[pendingEditIndex].apiId;
-      coins[pendingEditIndex] = { symbol, apiId, manualPrice, netPower, netUnit, blockReward, blockTime };
-      saveCoins();
-      closeEditModal();
-
-      if (apiId && (apiId !== oldApiId || !livePrices[apiId] || !coinImages[apiId])) {
-        fetchPrices();
-      } else {
-        renderTable();
-      }
-    }
-
-    function openDeleteModal(index) {
-      const coin = coins[index];
-      if (!coin) return;
-      pendingDeleteIndex = index;
-      document.getElementById('deleteCoinName').innerText = coin.symbol;
-      document.getElementById('deleteCoinPreviewSymbol').innerText = coin.symbol;
-      document.getElementById('deleteCoinPreviewMeta').innerText = `Lig Ağ Gücü: ${coin.netPower} ${unitLabels[coin.netUnit] || coin.netUnit}`;
-      document.getElementById('deleteConfirmModal').classList.add('active');
-    }
-
-    function closeDeleteModal() {
-      pendingDeleteIndex = null;
-      document.getElementById('deleteConfirmModal').classList.remove('active');
-    }
-
-    function confirmDeleteCoin() {
-      if (pendingDeleteIndex !== null && coins[pendingDeleteIndex]) {
-        const deletedCoin = coins[pendingDeleteIndex];
-        markCoinAsDeleted(deletedCoin.symbol, activeLeague);
-        coins.splice(pendingDeleteIndex, 1);
-        saveCoins();
-        renderTable();
-      }
-      closeDeleteModal();
-    }
-
-    function openResetModal() {
-      const league = leaguesData[activeLeague] || leaguesData.bronze_2;
-      const defaultCount = Object.keys(league.rewards).length;
-      document.getElementById('resetLeagueName').innerText = league.name;
-      document.getElementById('resetCurrentCount').innerText = `${coins.length} Adet`;
-      document.getElementById('resetTargetCount').innerText = `${defaultCount} Coin`;
-      document.getElementById('resetConfirmModal').classList.add('active');
-    }
-
-    function closeResetModal() {
-      document.getElementById('resetConfirmModal').classList.remove('active');
-    }
-
-    function confirmResetCoins() {
-      clearDeletedCoinsForLeague(activeLeague);
-      coins = buildDefaultCoinsForLeague(activeLeague);
-      saveCoins();
-      closeResetModal();
-      fetchPrices();
-    }
-
-    function handleOverlayClick(e, modalId) {
-      if (e.target.id === modalId) {
-        if (modalId === 'addCoinModal') closeAddModal();
-        if (modalId === 'editCoinModal') closeEditModal();
-        if (modalId === 'rewardsFetchModal') closeRewardsFetchModal();
-        if (modalId === 'refreshConfirmModal') closeRefreshConfirmModal();
-        if (modalId === 'deleteConfirmModal') closeDeleteModal();
-        if (modalId === 'resetConfirmModal') closeResetModal();
-      }
-    }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeAddModal();
-        closeEditModal();
-        closeRewardsFetchModal();
-        closeRefreshConfirmModal();
-        closeDeleteModal();
-        closeResetModal();
-      }
-    });
-
-    function fillPreset(symbol, apiId, manualPrice) {
-      const league = leaguesData[activeLeague] || leaguesData.bronze_2;
-      document.getElementById('newSymbol').value = symbol;
-      document.getElementById('newApiId').value = apiId;
-      document.getElementById('newManualPrice').value = manualPrice || '';
-      document.getElementById('newNetPower').value = league.defaultNetPower;
-      document.getElementById('newNetUnit').value = league.defaultNetUnit;
-      if (league.rewards[symbol]) {
-        document.getElementById('newBlockReward').value = league.rewards[symbol];
-      }
-      document.getElementById('newNetPower').focus();
-    }
-
-    function formatTRY(value, minDec = 2, maxDec = 2) {
-      return new Intl.NumberFormat('tr-TR', {
-        minimumFractionDigits: minDec,
-        maximumFractionDigits: maxDec
-      }).format(value);
-    }
-
-    function formatUSD(value, minDec = 2, maxDec = 2) {
-      return new Intl.NumberFormat('en-US', {
-        minimumFractionDigits: minDec,
-        maximumFractionDigits: maxDec
-      }).format(value);
-    }
-
-    function loadUserSettings() {
-      const savedPower = localStorage.getItem('rc_user_power');
-      const savedUnit = localStorage.getItem('rc_user_unit');
-      if (savedPower) document.getElementById('userPower').value = savedPower;
-      if (savedUnit) document.getElementById('userUnit').value = savedUnit;
-      document.getElementById('sortSelect').value = sortMode;
-      syncCurrencyUI();
-      populateLeagueSelects();
-      updateSortIndicators();
-      toggleAutoSync(autoSyncEnabled);
-    }
+    function syncPowerInput() { saveUserSettings(); renderTable(); }
+    function syncUnitSelect() { saveUserSettings(); renderTable(); }
+    function syncRateInput() { renderTable(); }
+    function updateSearchQuery(v) { searchQuery = String(v || '').trim().toUpperCase(); renderTable(); }
 
     function saveUserSettings() {
       localStorage.setItem('rc_user_power', document.getElementById('userPower').value);
@@ -2668,81 +1655,256 @@
       localStorage.setItem('rc_league_coins_v1', JSON.stringify(leagueCoinsMap));
     }
 
-    async function fetchCoinImages(apiIds) {
-      if (!apiIds || apiIds.length === 0) return;
-      try {
-        const marketUrl = `https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${apiIds.join(',')}&per_page=100&page=1`;
-        const res = await fetch(marketUrl);
-        if (!res.ok) return;
-        const markets = await res.json();
-        if (Array.isArray(markets)) {
-          markets.forEach(item => {
-            if (item.id && item.image) {
-              coinImages[item.id] = item.image;
-            }
-          });
-          localStorage.setItem('rc_coin_images', JSON.stringify(coinImages));
-        }
-      } catch (e) {
-        // Yedek ikonlar kullanılır
+    function changeSortMode(mode) {
+      sortMode = mode;
+      localStorage.setItem('rc_sort_mode', sortMode);
+      const arrow = mode === 'profit_desc' ? '↓' : (mode === 'profit_asc' ? '↑' : '↕');
+      document.getElementById('sortArrowDaily').textContent = arrow;
+      document.getElementById('sortArrowMonthly').textContent = arrow;
+      renderTable();
+    }
+
+    function toggleProfitSort() {
+      const next = sortMode === 'profit_desc' ? 'profit_asc' : 'profit_desc';
+      document.getElementById('sortSelect').value = next;
+      changeSortMode(next);
+    }
+
+    function saveCustomEndpoint(val) {
+      customRewardsEndpoint = val.trim();
+      localStorage.setItem('rc_custom_rewards_url', customRewardsEndpoint);
+    }
+
+    function toggleAutoSync(enabled) {
+      autoSyncEnabled = enabled;
+      localStorage.setItem('rc_auto_sync', enabled ? 'true' : 'false');
+      document.getElementById('autoSyncToggle').checked = enabled;
+      document.getElementById('autoSyncStatus').textContent = enabled ? 'Her 5 dk otomatik' : 'Otomatik kapalı';
+      if (autoSyncInterval) clearInterval(autoSyncInterval);
+      if (enabled) {
+        autoSyncInterval = setInterval(() => { fetchBlockRewards(true); fetchPrices(true); }, 5 * 60 * 1000);
       }
     }
 
-    function getCoinAvatarHtml(coin, isKpi = false) {
-      const imgUrl = coin.apiId ? coinImages[coin.apiId] : null;
-      const symLower = coin.symbol.toLowerCase();
-      const tokenClass = (symLower === 'rlt' || symLower === 'rst' || symLower === 'hmt') ? symLower : '';
-      const shortSym = coin.symbol.slice(0, 4);
+    /* API ÇEKME */
+    async function fetchBlockRewards(isSilent = false) {
+      const league = leaguesData[activeLeague] || leaguesData.bronze_2;
+      const del = getDeletedSetForLeague(activeLeague);
+      if (!isSilent) document.getElementById('statusText').textContent = `📡 ${league.name} blok ödülleri çekiliyor...`;
 
-      if (imgUrl) {
-        const imgClass = isKpi ? 'kpi-coin-logo' : 'coin-logo';
-        return `
-          <span class="coin-avatar-wrap">
-            <img src="${imgUrl}" alt="${coin.symbol}" class="${imgClass}" loading="lazy"
-                 onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';" />
-            <span class="coin-fallback-icon ${tokenClass}" style="display:none;">${shortSym}</span>
-          </span>
-        `;
+      const urls = [];
+      if (customRewardsEndpoint) urls.push(customRewardsEndpoint);
+      urls.push(`https://api.allorigins.win/raw?url=${encodeURIComponent('https://rollercoin.com/api/wallet/get-blocks-rewards?league=' + league.slug)}`);
+
+      let fetched = false;
+      for (const url of urls) {
+        try {
+          const ctrl = new AbortController();
+          const t = setTimeout(() => ctrl.abort(), 4000);
+          const res = await fetch(url, { signal: ctrl.signal });
+          clearTimeout(t);
+          if (!res.ok) continue;
+          const payload = await res.json();
+          const list = Array.isArray(payload) ? payload : (payload.data || payload.rewards || payload.coins);
+          if (Array.isArray(list) && list.length) {
+            list.forEach(item => {
+              const sym = (item.symbol || item.currency || item.coin || '').toUpperCase();
+              if (!sym || del.has(sym)) return;
+              const existing = coins.find(c => c.symbol === sym);
+              const rw = parseFloat(item.blockReward || item.block_reward || item.reward);
+              if (existing && !isNaN(rw) && rw > 0) existing.blockReward = rw;
+            });
+            fetched = true;
+            break;
+          }
+        } catch {}
       }
 
-      return `
-        <span class="coin-avatar-wrap">
-          <span class="coin-fallback-icon ${tokenClass}">${shortSym}</span>
-        </span>
-      `;
+      if (!fetched) {
+        Object.entries(league.rewards).forEach(([sym, rw]) => {
+          if (del.has(sym)) return;
+          const existing = coins.find(c => c.symbol === sym);
+          if (existing) existing.blockReward = rw;
+        });
+      }
+
+      saveCoins();
+      renderTable();
+      document.getElementById('statusText').textContent = `✅ ${league.name} ödülleri senkronize (${new Date().toLocaleTimeString('tr-TR')})`;
+    }
+
+    async function fetchCoinImages(apiIds) {
+      if (!apiIds.length) return;
+      try {
+        const res = await fetch(`https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&ids=${apiIds.join(',')}&per_page=100&page=1`);
+        if (!res.ok) return;
+        const arr = await res.json();
+        if (Array.isArray(arr)) {
+          arr.forEach(i => { if (i.id && i.image) coinImages[i.id] = i.image; });
+          localStorage.setItem('rc_coin_images', JSON.stringify(coinImages));
+        }
+      } catch {}
     }
 
     async function fetchPrices(isSilent = false) {
-      const statusEl = document.getElementById('statusText');
-      if (!isSilent) {
-        statusEl.innerText = 'CoinGecko üzerinden canlı kurlar ve logolar çekiliyor...';
-      }
-
-      const allApiIds = [...new Set([
-        ...Object.values(coinCatalog).map(m => m.apiId),
-        ...coins.map(c => c.apiId)
-      ].filter(id => id && id.trim() !== ''))];
-
+      if (!isSilent) document.getElementById('statusText').textContent = 'CoinGecko canlı kurları çekiliyor...';
+      const ids = [...new Set([...Object.values(coinCatalog).map(m => m.apiId), ...coins.map(c => c.apiId)].filter(Boolean))];
       try {
-        const priceUrl = `https://api.coingecko.com/api/v3/simple/price?ids=${allApiIds.join(',')}&vs_currencies=usd,try`;
-        const [priceResponse] = await Promise.all([
-          fetch(priceUrl),
-          fetchCoinImages(allApiIds)
+        const [res] = await Promise.all([
+          fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${ids.join(',')}&vs_currencies=usd,try`),
+          fetchCoinImages(ids)
         ]);
-        const data = await priceResponse.json();
-
+        const data = await res.json();
         livePrices = data;
-        if (data.tether && data.tether.try) {
-          document.getElementById('usdTryRate').value = data.tether.try.toFixed(2);
-        }
-
-        const now = new Date().toLocaleTimeString('tr-TR');
-        statusEl.innerText = `Canlı kurlar & blok ödülleri aktif (Son güncelleme: ${now})`;
-        renderTable();
-      } catch (err) {
-        statusEl.innerText = 'Çevrimdışı mod: Manuel/son kurlar kullanılıyor';
-        renderTable();
+        if (data.tether?.try) document.getElementById('usdTryRate').value = data.tether.try.toFixed(2);
+        document.getElementById('statusText').textContent = `Canlı kurlar aktif (${new Date().toLocaleTimeString('tr-TR')})`;
+      } catch {
+        document.getElementById('statusText').textContent = 'Çevrimdışı mod: Manuel/son kurlar kullanılıyor';
       }
+      renderTable();
+    }
+
+    function getCoinAvatarHtml(coin) {
+      const url = coin.apiId ? coinImages[coin.apiId] : null;
+      const sym = coin.symbol.toLowerCase();
+      const cls = (sym === 'rlt' || sym === 'rst' || sym === 'hmt') ? sym : '';
+      if (url) {
+        return `<span class="coin-avatar"><img src="${url}" alt="${coin.symbol}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span class="coin-fallback ${cls}" style="display:none;">${coin.symbol.slice(0, 4)}</span></span>`;
+      }
+      return `<span class="coin-avatar"><span class="coin-fallback ${cls}">${coin.symbol.slice(0, 4)}</span></span>`;
+    }
+
+    /* TABLO RENDER */
+    function renderTable() {
+      const tbody = document.getElementById('coinTableBody');
+      const userPowerRaw = parseFloat(document.getElementById('userPower').value) || 0;
+      const userUnit = document.getElementById('userUnit').value;
+      const usdTry = parseFloat(document.getElementById('usdTryRate').value) || 34.5;
+      const league = leaguesData[activeLeague] || leaguesData.bronze_2;
+      const userPowerGh = userPowerRaw * (unitMultipliers[userUnit] || 1);
+
+      document.getElementById('kpiUserPower').textContent = `${userPowerRaw} ${unitLabels[userUnit]}`;
+      document.getElementById('kpiUsdTry').textContent = `₺${formatTRY(usdTry)}`;
+      document.getElementById('kpiCoinCount').textContent = `${coins.length} Coin Aktif`;
+      document.getElementById('navCoinCount').textContent = coins.length;
+
+      let bestCoin = null;
+      let maxDailyUsd = -1;
+
+      const rows = coins.map((coin, index) => {
+        const isHidden = hiddenRateCoins.has(String(coin.symbol).toUpperCase());
+        let priceUsd = coin.manualPrice || 0;
+        if (coin.apiId && livePrices[coin.apiId]?.usd) priceUsd = livePrices[coin.apiId].usd;
+        const priceTry = priceUsd * usdTry;
+        const netGh = (coin.netPower || 0) * (unitMultipliers[coin.netUnit] || 1);
+        const dailyCoin = netGh > 0 ? (userPowerGh / netGh) * (coin.blockReward || 0) * (86400 / (coin.blockTime || 600)) : 0;
+        const dailyUsd = isHidden ? 0 : dailyCoin * priceUsd;
+        const dailyTry = isHidden ? 0 : dailyCoin * priceTry;
+        const monthlyUsd = dailyUsd * 30;
+        const monthlyTry = dailyTry * 30;
+
+        if (!isHidden && dailyUsd > maxDailyUsd) {
+          maxDailyUsd = dailyUsd;
+          bestCoin = { coin, symbol: coin.symbol, index, dailyUsd, dailyTry, monthlyUsd, monthlyTry };
+        }
+        return { coin, index, isHidden, priceUsd, priceTry, dailyCoin, dailyUsd, dailyTry, monthlyUsd, monthlyTry };
+      });
+
+      lastBestSnapshot = bestCoin;
+
+      if (bestCoin && maxDailyUsd > 0) {
+        document.getElementById('kpiBestCoin').innerHTML = `${getCoinAvatarHtml(bestCoin.coin)} <span>${bestCoin.symbol}</span>`;
+        if (activeCurrency === 'TRY') {
+          document.getElementById('kpiBestDaily').textContent = `₺${formatTRY(bestCoin.dailyTry)} ($${formatUSD(bestCoin.dailyUsd)}) / gün`;
+          document.getElementById('kpiBestMonthlyMain').textContent = `₺${formatTRY(bestCoin.monthlyTry)}`;
+          document.getElementById('kpiBestMonthlySub').textContent = `$${formatUSD(bestCoin.monthlyUsd)} / ay`;
+        } else {
+          document.getElementById('kpiBestDaily').textContent = `$${formatUSD(bestCoin.dailyUsd)} (₺${formatTRY(bestCoin.dailyTry)}) / gün`;
+          document.getElementById('kpiBestMonthlyMain').textContent = `$${formatUSD(bestCoin.monthlyUsd)}`;
+          document.getElementById('kpiBestMonthlySub').textContent = `₺${formatTRY(bestCoin.monthlyTry)} / ay`;
+        }
+      } else {
+        document.getElementById('kpiBestCoin').textContent = '-';
+        document.getElementById('kpiBestDaily').textContent = activeCurrency === 'TRY' ? '₺0,00 / gün' : '$0.00 / gün';
+        document.getElementById('kpiBestMonthlyMain').textContent = activeCurrency === 'TRY' ? '₺0,00' : '$0.00';
+        document.getElementById('kpiBestMonthlySub').textContent = activeCurrency === 'TRY' ? '$0.00 / ay' : '₺0,00 / ay';
+      }
+
+      const filtered = searchQuery ? rows.filter(r => r.coin.symbol.toUpperCase().includes(searchQuery)) : rows;
+      const sorted = [...filtered];
+      if (sortMode === 'profit_desc') sorted.sort((a, b) => b.dailyUsd - a.dailyUsd);
+      else if (sortMode === 'profit_asc') sorted.sort((a, b) => a.dailyUsd - b.dailyUsd);
+      else if (sortMode === 'symbol_asc') sorted.sort((a, b) => a.coin.symbol.localeCompare(b.coin.symbol));
+
+      if (!sorted.length) {
+        tbody.innerHTML = `<tr><td colspan="8" class="empty-state">Kripto para bulunamadı.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = sorted.map((r, i) => {
+        const isBest = !r.isHidden && bestCoin && bestCoin.index === r.index && r.dailyUsd > 0;
+        const pTry = r.priceTry < 1 ? formatTRY(r.priceTry, 2, 6) : formatTRY(r.priceTry, 2, 2);
+        const pUsd = r.priceUsd < 1 ? formatUSD(r.priceUsd, 2, 6) : formatUSD(r.priceUsd, 2, 2);
+
+        const priceHtml = r.isHidden ? `<span class="muted-val">Gizli</span>` :
+          (activeCurrency === 'TRY' ? `₺${pTry}<br><small style="color:var(--muted)">$${pUsd}</small>` : `$${pUsd}<br><small style="color:var(--muted)">₺${pTry}</small>`);
+
+        const dailyHtml = r.isHidden ? `<span class="muted-val">Gizli</span>` :
+          (activeCurrency === 'TRY' ? `₺${formatTRY(r.dailyTry)}<br><small>$${formatUSD(r.dailyUsd)}</small>` : `$${formatUSD(r.dailyUsd)}<br><small>₺${formatTRY(r.dailyTry)}</small>`);
+
+        const monthlyHtml = r.isHidden ? `<span class="muted-val">Gizli</span>` :
+          (activeCurrency === 'TRY' ? `₺${formatTRY(r.monthlyTry)}<br><small>$${formatUSD(r.monthlyUsd)}</small>` : `$${formatUSD(r.monthlyUsd)}<br><small>₺${formatTRY(r.monthlyTry)}</small>`);
+
+        const rankHtml = (sortMode === 'profit_desc' || sortMode === 'profit_asc')
+          ? `<span class="rank-badge ${isBest ? 'top1' : ''}">#${i + 1}</span>` : '';
+
+        return `
+          <tr class="${isBest ? 'best-row' : ''}">
+            <td>
+              <div class="coin-cell">
+                ${rankHtml}
+                ${getCoinAvatarHtml(r.coin)}
+                <strong>${r.coin.symbol}</strong>
+                ${isBest ? '<span class="best-pill">EN KÂRLI</span>' : ''}
+              </div>
+            </td>
+            <td>${priceHtml}</td>
+            <td>${r.coin.netPower} ${unitLabels[r.coin.netUnit] || r.coin.netUnit}</td>
+            <td>${r.coin.blockReward} ${r.coin.symbol}</td>
+            <td>${r.dailyCoin.toFixed(6)} ${r.coin.symbol}</td>
+            <td class="${r.isHidden ? '' : 'profit-text'}">${dailyHtml}</td>
+            <td class="${r.isHidden ? '' : 'profit-text'}">${monthlyHtml}</td>
+            <td>
+              <div class="action-group">
+                <button type="button" class="btn btn-cyan btn-sm" onclick="openEditModal(${r.index})">Düzenle</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="openDeleteModal(${r.index})">Sil</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    /* MODALLAR */
+    function openRewardsFetchModal() {
+      document.getElementById('rewardsModalLeagueName').textContent = (leaguesData[activeLeague] || leaguesData.bronze_2).name;
+      document.getElementById('customRewardsEndpoint').value = customRewardsEndpoint;
+      document.getElementById('rewardsFetchModal').classList.add('active');
+    }
+    function closeRewardsFetchModal() { document.getElementById('rewardsFetchModal').classList.remove('active'); }
+    function confirmFetchBlockRewards() { closeRewardsFetchModal(); fetchBlockRewards(false); }
+
+    function openAddModal() { document.getElementById('addCoinModal').classList.add('active'); }
+    function closeAddModal() { document.getElementById('addCoinModal').classList.remove('active'); }
+
+    function fillPreset(sym, apiId, manualPrice) {
+      const league = leaguesData[activeLeague] || leaguesData.bronze_2;
+      document.getElementById('newSymbol').value = sym;
+      document.getElementById('newApiId').value = apiId;
+      document.getElementById('newManualPrice').value = manualPrice || '';
+      document.getElementById('newNetPower').value = league.defaultNetPower;
+      document.getElementById('newNetUnit').value = league.defaultNetUnit;
+      if (league.rewards[sym]) document.getElementById('newBlockReward').value = league.rewards[sym];
     }
 
     function addCoin() {
@@ -2755,174 +1917,122 @@
       const manualPrice = parseFloat(document.getElementById('newManualPrice').value) || 0;
 
       if (!symbol || isNaN(netPower) || netPower <= 0 || isNaN(blockReward) || blockReward <= 0) {
-        alert('Lütfen en azından Coin Sembolü, Lig Ağ Gücü ve Blok Ödülü alanlarını geçerli sayılarla doldurun.');
+        alert('Lütfen geçerli Coin Sembolü, Ağ Gücü ve Blok Ödülü girin.');
         return;
       }
-
       unmarkCoinAsDeleted(symbol, activeLeague);
       coins.push({ symbol, apiId, manualPrice, netPower, netUnit, blockReward, blockTime });
       saveCoins();
-
-      document.getElementById('newSymbol').value = '';
-      document.getElementById('newApiId').value = '';
-      document.getElementById('newNetPower').value = '';
-      document.getElementById('newBlockReward').value = '';
-      document.getElementById('newManualPrice').value = '';
-
       closeAddModal();
       fetchPrices();
     }
 
-    function renderTable() {
-      const tbody = document.getElementById('coinTableBody');
-      const userPowerRaw = parseFloat(document.getElementById('userPower').value) || 0;
-      const userUnit = document.getElementById('userUnit').value;
-      const usdTry = parseFloat(document.getElementById('usdTryRate').value) || 34.5;
-      const league = leaguesData[activeLeague] || leaguesData.bronze_2;
+    function openEditModal(index) {
+      const c = coins[index];
+      if (!c) return;
+      pendingEditIndex = index;
+      document.getElementById('editModalTitle').textContent = c.symbol;
+      document.getElementById('editSymbol').value = c.symbol;
+      document.getElementById('editApiId').value = c.apiId || '';
+      document.getElementById('editNetPower').value = c.netPower;
+      document.getElementById('editNetUnit').value = c.netUnit || 'PH';
+      document.getElementById('editBlockReward').value = c.blockReward;
+      document.getElementById('editBlockTime').value = c.blockTime || 600;
+      document.getElementById('editManualPrice').value = c.manualPrice || '';
+      document.getElementById('editCoinModal').classList.add('active');
+    }
+    function closeEditModal() { pendingEditIndex = null; document.getElementById('editCoinModal').classList.remove('active'); }
 
-      const userPowerInGh = userPowerRaw * (unitMultipliers[userUnit] || 1);
+    function saveEditedCoin() {
+      if (pendingEditIndex === null) return;
+      const symbol = document.getElementById('editSymbol').value.trim().toUpperCase();
+      const apiId = document.getElementById('editApiId').value.trim().toLowerCase();
+      const netPower = parseFloat(document.getElementById('editNetPower').value);
+      const netUnit = document.getElementById('editNetUnit').value;
+      const blockReward = parseFloat(document.getElementById('editBlockReward').value);
+      const blockTime = parseFloat(document.getElementById('editBlockTime').value) || 600;
+      const manualPrice = parseFloat(document.getElementById('editManualPrice').value) || 0;
 
-      document.getElementById('kpiUserPower').innerText = `${userPowerRaw} ${unitLabels[userUnit]}`;
-      document.getElementById('kpiUsdTry').innerText = `₺${formatTRY(usdTry)}`;
-      document.getElementById('kpiCoinCount').innerText = `${league.name} (${coins.length} Coin)`;
-
-      let bestCoin = null;
-      let maxDailyUsd = -1;
-
-      const calculatedRows = coins.map((coin, index) => {
-        const isRateHidden = hiddenRateCoins.has(String(coin.symbol).toUpperCase());
-        let priceUsd = coin.manualPrice || 0;
-        if (coin.apiId && livePrices[coin.apiId] && livePrices[coin.apiId].usd) {
-          priceUsd = livePrices[coin.apiId].usd;
-        }
-        const priceTry = priceUsd * usdTry;
-        const netPowerInGh = (coin.netPower || 0) * (unitMultipliers[coin.netUnit] || 1);
-        const blocksPerDay = 86400 / (coin.blockTime || 600);
-        const userShare = netPowerInGh > 0 ? (userPowerInGh / netPowerInGh) : 0;
-        const dailyCoin = userShare * (coin.blockReward || 0) * blocksPerDay;
-
-        const dailyUsd = isRateHidden ? 0 : dailyCoin * priceUsd;
-        const dailyTry = isRateHidden ? 0 : dailyCoin * priceTry;
-        const monthlyUsd = isRateHidden ? 0 : dailyUsd * 30;
-        const monthlyTry = isRateHidden ? 0 : dailyTry * 30;
-
-        if (!isRateHidden && dailyUsd > maxDailyUsd) {
-          maxDailyUsd = dailyUsd;
-          bestCoin = { coin, symbol: coin.symbol, index, dailyUsd, dailyTry, monthlyUsd, monthlyTry };
-        }
-
-        return { coin, index, isRateHidden, priceUsd, priceTry, dailyCoin, dailyUsd, dailyTry, monthlyUsd, monthlyTry };
-      });
-
-      if (bestCoin && maxDailyUsd > 0) {
-        document.getElementById('kpiBestCoin').innerHTML = `${getCoinAvatarHtml(bestCoin.coin, true)} <span>${bestCoin.symbol}</span>`;
-        if (activeCurrency === 'TRY') {
-          document.getElementById('kpiBestDaily').innerText = `₺${formatTRY(bestCoin.dailyTry)} ($${formatUSD(bestCoin.dailyUsd)}) / gün`;
-          document.getElementById('kpiBestMonthlyMain').innerText = `₺${formatTRY(bestCoin.monthlyTry)}`;
-          document.getElementById('kpiBestMonthlySub').innerText = `$${formatUSD(bestCoin.monthlyUsd)} / ay`;
-          document.getElementById('bannerDailyTotal').innerText = `₺${formatTRY(bestCoin.dailyTry)}`;
-          document.getElementById('bannerMonthlyTotal').innerText = `₺${formatTRY(bestCoin.monthlyTry)}`;
-        } else {
-          document.getElementById('kpiBestDaily').innerText = `$${formatUSD(bestCoin.dailyUsd)} (₺${formatTRY(bestCoin.dailyTry)}) / gün`;
-          document.getElementById('kpiBestMonthlyMain').innerText = `$${formatUSD(bestCoin.monthlyUsd)}`;
-          document.getElementById('kpiBestMonthlySub').innerText = `₺${formatTRY(bestCoin.monthlyTry)} / ay`;
-          document.getElementById('bannerDailyTotal').innerText = `$${formatUSD(bestCoin.dailyUsd)}`;
-          document.getElementById('bannerMonthlyTotal').innerText = `$${formatUSD(bestCoin.monthlyUsd)}`;
-        }
-      } else {
-        document.getElementById('kpiBestCoin').innerText = '-';
-        document.getElementById('kpiBestDaily').innerText = activeCurrency === 'TRY' ? '₺0,00 / gün' : '$0.00 / gün';
-        document.getElementById('kpiBestMonthlyMain').innerText = activeCurrency === 'TRY' ? '₺0,00' : '$0.00';
-        document.getElementById('kpiBestMonthlySub').innerText = activeCurrency === 'TRY' ? '$0.00 / ay' : '₺0,00 / ay';
-        document.getElementById('bannerDailyTotal').innerText = activeCurrency === 'TRY' ? '₺0,00' : '$0.00';
-        document.getElementById('bannerMonthlyTotal').innerText = activeCurrency === 'TRY' ? '₺0,00' : '$0.00';
-      }
-
-      const filteredRows = searchQuery
-        ? calculatedRows.filter(r => r.coin.symbol.toUpperCase().includes(searchQuery))
-        : calculatedRows;
-
-      const sortedRows = [...filteredRows];
-      if (sortMode === 'profit_desc') {
-        sortedRows.sort((a, b) => b.dailyUsd - a.dailyUsd);
-      } else if (sortMode === 'profit_asc') {
-        sortedRows.sort((a, b) => a.dailyUsd - b.dailyUsd);
-      } else if (sortMode === 'symbol_asc') {
-        sortedRows.sort((a, b) => a.coin.symbol.localeCompare(b.coin.symbol));
-      }
-
-      tbody.innerHTML = '';
-
-      if (sortedRows.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="8" class="empty-state">Aramanızla eşleşen kripto para bulunamadı.</td></tr>`;
+      if (!symbol || isNaN(netPower) || netPower <= 0 || isNaN(blockReward) || blockReward <= 0) {
+        alert('Geçerli değerler girin.');
         return;
       }
-
-      sortedRows.forEach((row, rankIdx) => {
-        const { coin, index, isRateHidden, priceUsd, priceTry, dailyCoin, dailyUsd, dailyTry, monthlyUsd, monthlyTry } = row;
-        const isBest = !isRateHidden && bestCoin && bestCoin.index === index && dailyUsd > 0;
-
-        const unitPriceTryFormatted = priceTry < 1 ? formatTRY(priceTry, 2, 6) : formatTRY(priceTry, 2, 2);
-        const unitPriceUsdFormatted = priceUsd < 1 ? formatUSD(priceUsd, 2, 6) : formatUSD(priceUsd, 2, 2);
-
-        const priceCellHtml = isRateHidden
-          ? `<span class="hidden-rate-text">Gizli</span>`
-          : (activeCurrency === 'TRY'
-            ? `<div>₺${unitPriceTryFormatted} <br><small style="color:var(--muted)">$${unitPriceUsdFormatted}</small></div>`
-            : `<div>$${unitPriceUsdFormatted} <br><small style="color:var(--muted)">₺${unitPriceTryFormatted}</small></div>`);
-
-        const dailyCellHtml = isRateHidden
-          ? `<span class="hidden-rate-text">Gizli</span>`
-          : (activeCurrency === 'TRY'
-            ? `<div>₺${formatTRY(dailyTry)} <br><small>$${formatUSD(dailyUsd)}</small></div>`
-            : `<div>$${formatUSD(dailyUsd)} <br><small>₺${formatTRY(dailyTry)}</small></div>`);
-
-        const monthlyCellHtml = isRateHidden
-          ? `<span class="hidden-rate-text">Gizli</span>`
-          : (activeCurrency === 'TRY'
-            ? `<div>₺${formatTRY(monthlyTry)} <br><small>$${formatUSD(monthlyUsd)}</small></div>`
-            : `<div>$${formatUSD(monthlyUsd)} <br><small>₺${formatTRY(monthlyTry)}</small></div>`);
-
-        const rankBadge = (sortMode === 'profit_desc' || sortMode === 'profit_asc')
-          ? `<span class="rank-num ${isBest ? 'top1' : ''}">#${rankIdx + 1}</span>`
-          : '';
-
-        const tr = document.createElement('tr');
-        if (isBest) tr.classList.add('best-row');
-
-        tr.innerHTML = `
-          <td data-label="Coin">
-            <div class="coin-cell">
-              ${rankBadge}
-              ${getCoinAvatarHtml(coin)}
-              <div class="coin-meta-group">
-                <span class="coin-symbol">${coin.symbol}</span>
-                ${isBest ? '<span class="best-tag">EN KÂRLI</span>' : ''}
-              </div>
-            </div>
-          </td>
-          <td data-label="Anlık Kur">${priceCellHtml}</td>
-          <td data-label="Lig Ağ Gücü">
-            <span class="readonly-value">${coin.netPower} ${unitLabels[coin.netUnit] || coin.netUnit}</span>
-          </td>
-          <td data-label="Lig Blok Ödülü">
-            <span class="readonly-value">${coin.blockReward} ${coin.symbol}</span>
-          </td>
-          <td data-label="Günlük Kazanç">${dailyCoin.toFixed(6)} ${coin.symbol}</td>
-          <td data-label="Günlük (${activeCurrency === 'TRY' ? '₺ / $' : '$ / ₺'})" class="${isRateHidden ? '' : 'highlight'}">${dailyCellHtml}</td>
-          <td data-label="Aylık (${activeCurrency === 'TRY' ? '₺ / $' : '$ / ₺'})" class="${isRateHidden ? '' : 'highlight'}">${monthlyCellHtml}</td>
-          <td>
-            <div class="action-btns">
-              <button type="button" class="btn-edit" onclick="openEditModal(${index}, 'editNetPower')" title="Düzenle">Düzenle</button>
-              <button type="button" class="btn-del" onclick="openDeleteModal(${index})" title="Sil">Sil</button>
-            </div>
-          </td>
-        `;
-        tbody.appendChild(tr);
-      });
+      coins[pendingEditIndex] = { symbol, apiId, manualPrice, netPower, netUnit, blockReward, blockTime };
+      saveCoins();
+      closeEditModal();
+      fetchPrices();
     }
 
-    loadUserSettings();
+    function openDeleteModal(index) {
+      pendingDeleteIndex = index;
+      document.getElementById('deleteCoinName').textContent = coins[index].symbol;
+      document.getElementById('deleteConfirmModal').classList.add('active');
+    }
+    function closeDeleteModal() { pendingDeleteIndex = null; document.getElementById('deleteConfirmModal').classList.remove('active'); }
+    function confirmDeleteCoin() {
+      if (pendingDeleteIndex !== null) {
+        markCoinAsDeleted(coins[pendingDeleteIndex].symbol, activeLeague);
+        coins.splice(pendingDeleteIndex, 1);
+        saveCoins();
+        renderTable();
+      }
+      closeDeleteModal();
+    }
+
+    function openResetModal() {
+      document.getElementById('resetLeagueName').textContent = (leaguesData[activeLeague] || leaguesData.bronze_2).name;
+      document.getElementById('resetConfirmModal').classList.add('active');
+    }
+    function closeResetModal() { document.getElementById('resetConfirmModal').classList.remove('active'); }
+    function confirmResetCoins() {
+      delete deletedCoinsMap[activeLeague];
+      localStorage.setItem('rc_deleted_coins_v1', JSON.stringify(deletedCoinsMap));
+      coins = buildDefaultCoinsForLeague(activeLeague);
+      saveCoins();
+      closeResetModal();
+      fetchPrices();
+    }
+
+    function openRefreshConfirmModal() {
+      if (refreshCooldownRemaining > 0) return;
+      document.getElementById('refreshConfirmModal').classList.add('active');
+    }
+    function closeRefreshConfirmModal() { document.getElementById('refreshConfirmModal').classList.remove('active'); }
+    function confirmRefreshPrices() {
+      closeRefreshConfirmModal();
+      refreshCooldownRemaining = 30;
+      const btn = document.getElementById('topbarRefreshBtn');
+      const lbl = document.getElementById('topbarRefreshLabel');
+      btn.disabled = true;
+      lbl.textContent = `${refreshCooldownRemaining}s`;
+      refreshCooldownTimer = setInterval(() => {
+        refreshCooldownRemaining--;
+        if (refreshCooldownRemaining <= 0) {
+          clearInterval(refreshCooldownTimer);
+          btn.disabled = false;
+          lbl.textContent = 'Kurlar';
+        } else {
+          lbl.textContent = `${refreshCooldownRemaining}s`;
+        }
+      }, 1000);
+      fetchPrices();
+    }
+
+    function handleOverlayClick(e, id) {
+      if (e.target.id === id) document.getElementById(id).classList.remove('active');
+    }
+
+    /* BAŞLATMA */
+    const savedPower = localStorage.getItem('rc_user_power');
+    const savedUnit = localStorage.getItem('rc_user_unit');
+    if (savedPower) document.getElementById('userPower').value = savedPower;
+    if (savedUnit) document.getElementById('userUnit').value = savedUnit;
+    document.getElementById('sortSelect').value = sortMode;
+
+    syncCurrencyUI();
+    populateLeagueSelects();
+    toggleAutoSync(autoSyncEnabled);
+    updateHistoryBadges();
     fetchBlockRewards(true);
     fetchPrices();
   </script>
