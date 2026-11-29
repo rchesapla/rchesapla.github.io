@@ -407,23 +407,6 @@
       color: var(--muted);
     }
 
-    .btn-ghost-sm {
-      width: 100%;
-      min-height: 36px;
-      padding: 7px 10px;
-      font-size: 0.79rem;
-      font-weight: 700;
-      background: var(--accent-soft);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.28);
-      cursor: pointer;
-    }
-
-    .btn-ghost-sm:hover {
-      background: rgba(56, 189, 248, 0.22);
-      border-color: rgba(56, 189, 248, 0.5);
-    }
-
     .sync-row {
       margin-top: 4px;
       padding: 10px 12px;
@@ -487,6 +470,12 @@
     input:checked + .slider {
       background: var(--purple);
       border-color: var(--purple);
+    }
+
+    input:checked + .slider.accent-switch:checked,
+    .switch input.accent-switch:checked + .slider {
+      background: var(--accent);
+      border-color: var(--accent);
     }
 
     input:checked + .slider:before {
@@ -1405,6 +1394,16 @@
         <div class="field">
           <label for="leagueSelect">RollerCoin Ligi</label>
           <select id="leagueSelect" onchange="changeLeague(this.value)"></select>
+          <div class="sync-row">
+            <div>
+              <strong>Güce Göre Ligi Otomatik Seç</strong>
+              <span id="autoLeagueStatus">Kazım gücüne göre lig & ağ gücü güncellenir</span>
+            </div>
+            <label class="switch" title="Kazım gücüne göre ligi ve lig ağ gücünü otomatik çek">
+              <input type="checkbox" class="accent-switch" id="autoLeagueToggle" checked onchange="toggleAutoLeague(this.checked)" />
+              <span class="slider accent-switch"></span>
+            </label>
+          </div>
         </div>
 
         <div class="field">
@@ -1420,7 +1419,7 @@
               <option value="YH">Yh/s</option>
             </select>
           </div>
-          <span class="hint-text">Anlık olarak günlük/aylık kazanca yansır</span>
+          <span class="hint-text">Anlık olarak lige, ağ gücüne ve kazanca yansır</span>
         </div>
 
         <div class="field">
@@ -1431,7 +1430,7 @@
               <strong>Otomatik Senkronizasyon</strong>
               <span id="autoSyncStatus">Her 5 dk otomatik çekilir</span>
             </div>
-            <label class="switch" title="Otomatik blok ödülü ve kur çekmeyi aç/kapat">
+            <label class="switch" title="Otomatik blok ödülü, lig gücü ve kur çekmeyi aç/kapat">
               <input type="checkbox" id="autoSyncToggle" checked onchange="toggleAutoSync(this.checked)" />
               <span class="slider"></span>
             </label>
@@ -1538,15 +1537,15 @@
   <div class="modal-overlay" id="rewardsFetchModal" onclick="handleOverlayClick(event, 'rewardsFetchModal')">
     <div class="modal-box info-box">
       <div class="modal-header">
-        <h2>📡 Blok Ödülü & Ağ Gücü Çek</h2>
+        <h2>📡 Blok Ödülü & Lig Gücü Çek</h2>
         <button type="button" class="modal-close" onclick="closeRewardsFetchModal()" title="Kapat">✕</button>
       </div>
 
       <div class="confirm-body">
         <div class="confirm-icon purple">🛰️</div>
-        <h3 class="confirm-title"><span id="rewardsModalLeagueName">Bronze II</span> blok ödülleri çekilsin mi?</h3>
+        <h3 class="confirm-title"><span id="rewardsModalLeagueName">Bronze II</span> lig verileri çekilsin mi?</h3>
         <p class="confirm-desc">
-          Canlı API/Proxy kaynağından blok ödülleri çekilir; erişim sağlanamazsa seçili ligin güncel resmi ödül havuzu uygulanır (silinen coinler geri getirilmez).
+          Canlı API/Proxy kaynağından blok ödülleri ve lig ağ gücü çekilir; erişim sağlanamazsa seçili ligin güncel resmi ödül ve ağ gücü değerleri uygulanır (silinen coinler geri getirilmez).
         </p>
 
         <div class="field" style="width: 100%; text-align: left; margin-top: 6px;">
@@ -2005,6 +2004,7 @@
     let pendingEditIndex = null;
 
     let autoSyncEnabled = localStorage.getItem('rc_auto_sync') !== 'false';
+    let autoLeagueEnabled = localStorage.getItem('rc_auto_league') !== 'false';
     let customRewardsEndpoint = localStorage.getItem('rc_custom_rewards_url') || '';
     let autoSyncInterval = null;
 
@@ -2058,6 +2058,7 @@
         usdTryRate: document.getElementById('usdTryRate').value,
         sortMode,
         autoSyncEnabled,
+        autoLeagueEnabled,
         customRewardsEndpoint,
         leagueCoinsMap,
         deletedCoinsMap
@@ -2110,6 +2111,9 @@
           }
           if (typeof data.autoSyncEnabled === 'boolean') {
             toggleAutoSync(data.autoSyncEnabled);
+          }
+          if (typeof data.autoLeagueEnabled === 'boolean') {
+            toggleAutoLeague(data.autoLeagueEnabled);
           }
           if (typeof data.customRewardsEndpoint === 'string') {
             saveCustomEndpoint(data.customRewardsEndpoint);
@@ -2168,6 +2172,22 @@
       localStorage.setItem('rc_custom_rewards_url', customRewardsEndpoint);
     }
 
+    function toggleAutoLeague(enabled) {
+      autoLeagueEnabled = Boolean(enabled);
+      localStorage.setItem('rc_auto_league', autoLeagueEnabled ? 'true' : 'false');
+      const toggle = document.getElementById('autoLeagueToggle');
+      const status = document.getElementById('autoLeagueStatus');
+      if (toggle) toggle.checked = autoLeagueEnabled;
+      if (status) {
+        status.innerText = autoLeagueEnabled
+          ? 'Kazım gücüne göre lig & ağ gücü güncellenir'
+          : 'Manuel lig seçimi aktif';
+      }
+      if (autoLeagueEnabled) {
+        autoDetectLeague(true);
+      }
+    }
+
     function toggleAutoSync(enabled) {
       autoSyncEnabled = enabled;
       localStorage.setItem('rc_auto_sync', enabled ? 'true' : 'false');
@@ -2209,6 +2229,21 @@
       fetchBlockRewards(false);
     }
 
+    function applyLeagueDefaultPowerToCoins(leagueKey, deletedSet) {
+      const league = leaguesData[leagueKey];
+      if (!league) return;
+      coins.forEach(coin => {
+        const sym = String(coin.symbol || '').toUpperCase();
+        if (deletedSet.has(sym)) return;
+        if (!isNaN(league.defaultNetPower) && league.defaultNetPower > 0) {
+          coin.netPower = league.defaultNetPower;
+        }
+        if (league.defaultNetUnit && unitLabels[league.defaultNetUnit]) {
+          coin.netUnit = league.defaultNetUnit;
+        }
+      });
+    }
+
     async function fetchBlockRewards(isSilent = false) {
       const statusEl = document.getElementById('statusText');
       const league = leaguesData[activeLeague] || leaguesData.bronze_2;
@@ -2217,7 +2252,7 @@
       coins = coins.filter(c => !deletedSet.has(String(c.symbol).toUpperCase()));
 
       if (!isSilent) {
-        statusEl.innerText = `📡 ${league.name} ligi için blok ödülleri çekiliyor...`;
+        statusEl.innerText = `📡 ${league.name} ligi için blok ödülleri ve lig gücü çekiliyor...`;
       }
 
       const candidateUrls = [];
@@ -2227,6 +2262,8 @@
       candidateUrls.push(`https://api.allorigins.win/raw?url=${encodeURIComponent('https://rollercoin.com/api/wallet/get-blocks-rewards?league=' + league.slug)}`);
 
       let fetchedRemote = false;
+      let remoteLeagueNetPower = NaN;
+      let remoteLeagueNetUnit = '';
 
       for (const url of candidateUrls) {
         try {
@@ -2238,18 +2275,29 @@
           if (!response.ok) continue;
           const payload = await response.json();
 
+          if (payload && typeof payload === 'object' && !Array.isArray(payload)) {
+            const topNet = parseFloat(
+              payload.leaguePower || payload.league_power || payload.networkPower || payload.network_power || payload.netPower
+            );
+            const topUnit = String(
+              payload.leagueUnit || payload.league_unit || payload.networkUnit || payload.network_unit || payload.netUnit || ''
+            ).toUpperCase();
+            if (!isNaN(topNet) && topNet > 0) remoteLeagueNetPower = topNet;
+            if (unitLabels[topUnit]) remoteLeagueNetUnit = topUnit;
+          }
+
           const list = Array.isArray(payload) ? payload : (payload.data || payload.rewards || payload.coins);
           if (Array.isArray(list) && list.length > 0) {
             list.forEach(item => {
               const sym = (item.symbol || item.currency || item.coin || '').toUpperCase();
               if (!sym || deletedSet.has(sym)) return;
               const rewardVal = parseFloat(item.blockReward || item.block_reward || item.reward);
-              const netVal = parseFloat(item.netPower || item.network_power || item.power);
-              const unitVal = (item.netUnit || item.unit || '').toUpperCase();
+              const netVal = parseFloat(item.netPower || item.network_power || item.league_power || item.power);
+              const unitVal = (item.netUnit || item.network_unit || item.league_unit || item.unit || '').toUpperCase();
 
               const existing = coins.find(c => c.symbol === sym);
-              if (existing && !isNaN(rewardVal) && rewardVal > 0) {
-                existing.blockReward = rewardVal;
+              if (existing) {
+                if (!isNaN(rewardVal) && rewardVal > 0) existing.blockReward = rewardVal;
                 if (!isNaN(netVal) && netVal > 0) existing.netPower = netVal;
                 if (unitLabels[unitVal]) existing.netUnit = unitVal;
               }
@@ -2263,6 +2311,7 @@
       }
 
       if (!fetchedRemote) {
+        applyLeagueDefaultPowerToCoins(activeLeague, deletedSet);
         Object.entries(league.rewards).forEach(([symbol, officialReward]) => {
           const upperSym = symbol.toUpperCase();
           if (deletedSet.has(upperSym)) return;
@@ -2270,6 +2319,8 @@
           const existing = coins.find(c => c.symbol === upperSym);
           if (existing) {
             existing.blockReward = officialReward;
+            existing.netPower = league.defaultNetPower;
+            existing.netUnit = league.defaultNetUnit;
           } else {
             const meta = coinCatalog[upperSym] || { apiId: '', manualPrice: 0 };
             coins.push({
@@ -2283,6 +2334,21 @@
             });
           }
         });
+      } else {
+        if (!isNaN(remoteLeagueNetPower) && remoteLeagueNetPower > 0) {
+          league.defaultNetPower = remoteLeagueNetPower;
+        }
+        if (remoteLeagueNetUnit && unitLabels[remoteLeagueNetUnit]) {
+          league.defaultNetUnit = remoteLeagueNetUnit;
+        }
+        coins.forEach(coin => {
+          if (!coin.netPower || coin.netPower <= 0) {
+            coin.netPower = league.defaultNetPower;
+          }
+          if (!coin.netUnit || !unitLabels[coin.netUnit]) {
+            coin.netUnit = league.defaultNetUnit;
+          }
+        });
       }
 
       saveCoins();
@@ -2290,8 +2356,8 @@
 
       const now = new Date().toLocaleTimeString('tr-TR');
       statusEl.innerText = fetchedRemote
-        ? `✅ Canlı API blok ödülleri güncellendi (${now})`
-        : `✅ ${league.name} ligi blok ödülleri senkronize edildi (${now})`;
+        ? `✅ Canlı API blok ödülleri & lig ağ gücü güncellendi (${now})`
+        : `✅ ${league.name} ligi blok ödülleri & ağ gücü (${league.defaultNetPower} ${unitLabels[league.defaultNetUnit]}) çekildi (${now})`;
     }
 
     function populateLeagueSelects() {
@@ -2324,40 +2390,50 @@
       const kpiLeague = document.getElementById('kpiActiveLeague');
       const tableBadge = document.getElementById('tableLeagueBadge');
       if (kpiLeague) kpiLeague.innerText = `Lig: ${league.name}`;
-      if (tableBadge) tableBadge.innerText = `${league.name} • ${league.rangeLabel}`;
+      if (tableBadge) {
+        tableBadge.innerText = `${league.name} • ${league.defaultNetPower} ${unitLabels[league.defaultNetUnit] || league.defaultNetUnit}`;
+      }
     }
 
-    function changeLeague(newLeagueKey) {
+    function changeLeague(newLeagueKey, options = {}) {
       if (!leaguesData[newLeagueKey]) return;
+      const leagueChanged = activeLeague !== newLeagueKey;
       activeLeague = newLeagueKey;
       localStorage.setItem('rc_active_league', activeLeague);
 
       if (!leagueCoinsMap[activeLeague]) {
         leagueCoinsMap[activeLeague] = buildDefaultCoinsForLeague(activeLeague);
-        saveCoins();
       }
       const deletedSet = getDeletedSetForLeague(activeLeague);
       coins = leagueCoinsMap[activeLeague]
         .filter(c => !deletedSet.has(String(c.symbol).toUpperCase()))
         .map(c => ({ ...c, netUnit: c.netUnit || 'PH' }));
+
+      if (leagueChanged || options.syncPower) {
+        applyLeagueDefaultPowerToCoins(activeLeague, deletedSet);
+        saveCoins();
+      }
+
       updateLeagueLabelsUI();
 
-      if (autoSyncEnabled) {
+      if (autoSyncEnabled && (leagueChanged || options.syncPower)) {
         fetchBlockRewards(true);
+      } else {
+        renderTable();
       }
 
       const missingIds = coins
         .map(c => c.apiId)
         .filter(id => id && (!livePrices[id] || !coinImages[id]));
       if (missingIds.length > 0) {
-        fetchPrices();
-      } else {
-        renderTable();
+        fetchPrices(true);
       }
     }
 
-    function autoDetectLeague() {
-      const userPowerRaw = parseFloat(document.getElementById('userPower').value) || 0;
+    function autoDetectLeague(forceSync = false) {
+      if (!autoLeagueEnabled && !forceSync) return false;
+      const userPowerRaw = parseFloat(document.getElementById('userPower').value);
+      if (isNaN(userPowerRaw) || userPowerRaw < 0) return false;
       const userUnit = document.getElementById('userUnit').value;
       const userPowerInGh = userPowerRaw * (unitMultipliers[userUnit] || 1);
 
@@ -2369,7 +2445,12 @@
           break;
         }
       }
-      changeLeague(matchedKey);
+
+      if (matchedKey !== activeLeague || forceSync) {
+        changeLeague(matchedKey, { syncPower: true });
+        return true;
+      }
+      return false;
     }
 
     function startRefreshCooldown(seconds = 30) {
@@ -2439,13 +2520,17 @@
     function syncPowerInput(val) {
       document.getElementById('userPower').value = val;
       saveUserSettings();
-      renderTable();
+      if (!autoDetectLeague()) {
+        renderTable();
+      }
     }
 
     function syncUnitSelect(val) {
       document.getElementById('userUnit').value = val;
       saveUserSettings();
-      renderTable();
+      if (!autoDetectLeague()) {
+        renderTable();
+      }
     }
 
     function syncRateInput(val) {
@@ -2655,6 +2740,7 @@
       syncCurrencyUI();
       populateLeagueSelects();
       updateSortIndicators();
+      toggleAutoLeague(autoLeagueEnabled);
       toggleAutoSync(autoSyncEnabled);
     }
 
@@ -2923,7 +3009,9 @@
     }
 
     loadUserSettings();
-    fetchBlockRewards(true);
+    if (!autoDetectLeague(true)) {
+      fetchBlockRewards(true);
+    }
     fetchPrices();
   </script>
 </body>
