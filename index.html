@@ -1801,6 +1801,8 @@
       YH: 'Yh/s'
     };
 
+    const hiddenRateCoins = new Set(['RLT', 'RST']);
+
     const coinCatalog = {
       RLT:  { apiId: '',                        manualPrice: 1.0 },
       RST:  { apiId: '',                        manualPrice: 0.01 },
@@ -2855,13 +2857,16 @@
       sortedRows.forEach((row, rankIdx) => {
         const { coin, index, priceUsd, priceTry, dailyCoin, dailyUsd, dailyTry, monthlyUsd, monthlyTry } = row;
         const isBest = bestCoin && bestCoin.index === index && dailyUsd > 0;
+        const isRateHidden = hiddenRateCoins.has(String(coin.symbol).toUpperCase());
 
         const unitPriceTryFormatted = priceTry < 1 ? formatTRY(priceTry, 2, 6) : formatTRY(priceTry, 2, 2);
         const unitPriceUsdFormatted = priceUsd < 1 ? formatUSD(priceUsd, 2, 6) : formatUSD(priceUsd, 2, 2);
 
-        const priceCellHtml = activeCurrency === 'TRY'
-          ? `<div>₺${unitPriceTryFormatted} <br><small style="color:var(--muted)">$${unitPriceUsdFormatted}</small></div>`
-          : `<div>$${unitPriceUsdFormatted} <br><small style="color:var(--muted)">₺${unitPriceTryFormatted}</small></div>`;
+        const priceCellHtml = isRateHidden
+          ? `<span style="color:var(--muted); font-weight:600;">Gizli</span>`
+          : (activeCurrency === 'TRY'
+            ? `<div>₺${unitPriceTryFormatted} <br><small style="color:var(--muted)">$${unitPriceUsdFormatted}</small></div>`
+            : `<div>$${unitPriceUsdFormatted} <br><small style="color:var(--muted)">₺${unitPriceTryFormatted}</small></div>`);
 
         const dailyCellHtml = activeCurrency === 'TRY'
           ? `<div>₺${formatTRY(dailyTry)} <br><small>$${formatUSD(dailyUsd)}</small></div>`
