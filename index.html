@@ -879,6 +879,11 @@
       font-weight: 500;
     }
 
+    .hidden-rate-text {
+      color: var(--muted);
+      font-weight: 600;
+    }
+
     .action-btns {
       display: inline-flex;
       gap: 6px;
@@ -1400,8 +1405,6 @@
         <div class="field">
           <label for="leagueSelect">RollerCoin Ligi</label>
           <select id="leagueSelect" onchange="changeLeague(this.value)"></select>
-          <span class="hint-text" id="leagueRange">Güç Aralığı: -</span>
-          <button type="button" class="btn-ghost-sm" onclick="autoDetectLeague()">⚡ Gücüme Uygun Ligi Seç</button>
         </div>
 
         <div class="field">
@@ -2787,6 +2790,7 @@
       let maxDailyUsd = -1;
 
       const calculatedRows = coins.map((coin, index) => {
+        const isRateHidden = hiddenRateCoins.has(String(coin.symbol).toUpperCase());
         let priceUsd = coin.manualPrice || 0;
         if (coin.apiId && livePrices[coin.apiId] && livePrices[coin.apiId].usd) {
           priceUsd = livePrices[coin.apiId].usd;
@@ -2797,17 +2801,17 @@
         const userShare = netPowerInGh > 0 ? (userPowerInGh / netPowerInGh) : 0;
         const dailyCoin = userShare * (coin.blockReward || 0) * blocksPerDay;
 
-        const dailyUsd = dailyCoin * priceUsd;
-        const dailyTry = dailyCoin * priceTry;
-        const monthlyUsd = dailyUsd * 30;
-        const monthlyTry = dailyTry * 30;
+        const dailyUsd = isRateHidden ? 0 : dailyCoin * priceUsd;
+        const dailyTry = isRateHidden ? 0 : dailyCoin * priceTry;
+        const monthlyUsd = isRateHidden ? 0 : dailyUsd * 30;
+        const monthlyTry = isRateHidden ? 0 : dailyTry * 30;
 
-        if (dailyUsd > maxDailyUsd) {
+        if (!isRateHidden && dailyUsd > maxDailyUsd) {
           maxDailyUsd = dailyUsd;
           bestCoin = { coin, symbol: coin.symbol, index, dailyUsd, dailyTry, monthlyUsd, monthlyTry };
         }
 
-        return { coin, index, priceUsd, priceTry, dailyCoin, dailyUsd, dailyTry, monthlyUsd, monthlyTry };
+        return { coin, index, isRateHidden, priceUsd, priceTry, dailyCoin, dailyUsd, dailyTry, monthlyUsd, monthlyTry };
       });
 
       if (bestCoin && maxDailyUsd > 0) {
@@ -2855,26 +2859,29 @@
       }
 
       sortedRows.forEach((row, rankIdx) => {
-        const { coin, index, priceUsd, priceTry, dailyCoin, dailyUsd, dailyTry, monthlyUsd, monthlyTry } = row;
-        const isBest = bestCoin && bestCoin.index === index && dailyUsd > 0;
-        const isRateHidden = hiddenRateCoins.has(String(coin.symbol).toUpperCase());
+        const { coin, index, isRateHidden, priceUsd, priceTry, dailyCoin, dailyUsd, dailyTry, monthlyUsd, monthlyTry } = row;
+        const isBest = !isRateHidden && bestCoin && bestCoin.index === index && dailyUsd > 0;
 
         const unitPriceTryFormatted = priceTry < 1 ? formatTRY(priceTry, 2, 6) : formatTRY(priceTry, 2, 2);
         const unitPriceUsdFormatted = priceUsd < 1 ? formatUSD(priceUsd, 2, 6) : formatUSD(priceUsd, 2, 2);
 
         const priceCellHtml = isRateHidden
-          ? `<span style="color:var(--muted); font-weight:600;">Gizli</span>`
+          ? `<span class="hidden-rate-text">Gizli</span>`
           : (activeCurrency === 'TRY'
             ? `<div>₺${unitPriceTryFormatted} <br><small style="color:var(--muted)">$${unitPriceUsdFormatted}</small></div>`
             : `<div>$${unitPriceUsdFormatted} <br><small style="color:var(--muted)">₺${unitPriceTryFormatted}</small></div>`);
 
-        const dailyCellHtml = activeCurrency === 'TRY'
-          ? `<div>₺${formatTRY(dailyTry)} <br><small>$${formatUSD(dailyUsd)}</small></div>`
-          : `<div>$${formatUSD(dailyUsd)} <br><small>₺${formatTRY(dailyTry)}</small></div>`;
+        const dailyCellHtml = isRateHidden
+          ? `<span class="hidden-rate-text">Gizli</span>`
+          : (activeCurrency === 'TRY'
+            ? `<div>₺${formatTRY(dailyTry)} <br><small>$${formatUSD(dailyUsd)}</small></div>`
+            : `<div>$${formatUSD(dailyUsd)} <br><small>₺${formatTRY(dailyTry)}</small></div>`);
 
-        const monthlyCellHtml = activeCurrency === 'TRY'
-          ? `<div>₺${formatTRY(monthlyTry)} <br><small>$${formatUSD(monthlyUsd)}</small></div>`
-          : `<div>$${formatUSD(monthlyUsd)} <br><small>₺${formatTRY(monthlyTry)}</small></div>`;
+        const monthlyCellHtml = isRateHidden
+          ? `<span class="hidden-rate-text">Gizli</span>`
+          : (activeCurrency === 'TRY'
+            ? `<div>₺${formatTRY(monthlyTry)} <br><small>$${formatUSD(monthlyUsd)}</small></div>`
+            : `<div>$${formatUSD(monthlyUsd)} <br><small>₺${formatTRY(monthlyTry)}</small></div>`);
 
         const rankBadge = (sortMode === 'profit_desc' || sortMode === 'profit_asc')
           ? `<span class="rank-num ${isBest ? 'top1' : ''}">#${rankIdx + 1}</span>`
@@ -2902,8 +2909,8 @@
             <span class="readonly-value">${coin.blockReward} ${coin.symbol}</span>
           </td>
           <td data-label="Günlük Kazanç">${dailyCoin.toFixed(6)} ${coin.symbol}</td>
-          <td data-label="Günlük (${activeCurrency === 'TRY' ? '₺ / $' : '$ / ₺'})" class="highlight">${dailyCellHtml}</td>
-          <td data-label="Aylık (${activeCurrency === 'TRY' ? '₺ / $' : '$ / ₺'})" class="highlight">${monthlyCellHtml}</td>
+          <td data-label="Günlük (${activeCurrency === 'TRY' ? '₺ / $' : '$ / ₺'})" class="${isRateHidden ? '' : 'highlight'}">${dailyCellHtml}</td>
+          <td data-label="Aylık (${activeCurrency === 'TRY' ? '₺ / $' : '$ / ₺'})" class="${isRateHidden ? '' : 'highlight'}">${monthlyCellHtml}</td>
           <td>
             <div class="action-btns">
               <button type="button" class="btn-edit" onclick="openEditModal(${index}, 'editNetPower')" title="Düzenle">Düzenle</button>
